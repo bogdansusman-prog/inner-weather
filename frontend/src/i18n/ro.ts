@@ -77,7 +77,7 @@ export const ro: Record<TextKey, string> = {
   'settings.language': 'Limbă',
   'settings.theme': 'Temă',
   'settings.themeLight': 'Luminoasă',
-  'settings.themeMidnight': 'Mov de miezul nopții',
+  'settings.themeMidnight': 'Mov(midnight)',
   'settings.profile': 'Profil',
   'settings.name': 'Nume',
   'settings.email': 'Email',
