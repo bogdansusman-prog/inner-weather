@@ -226,6 +226,15 @@ export const en = {
   'gad.q5': 'Being so restless that it is hard to sit still',
   'gad.q6': 'Becoming easily annoyed or irritable',
   'gad.q7': 'Feeling afraid, as if something awful might happen',
+  'insights.title': 'At a glance',
+  'insights.week': 'Last 7 days',
+  'insights.month': 'Last 30 days',
+  'insights.count': '{n} check-ins',
+  'insights.countOne': '1 check-in',
+  'insights.none': 'No check-ins yet',
+  'insights.quiz': '{score} of {max} · {sev} · {date}',
+  'insights.notTaken': 'Not taken yet',
+  
 } as const;
 
 // toate cheile posibile: 'nav.checkin' | 'nav.home' | ...

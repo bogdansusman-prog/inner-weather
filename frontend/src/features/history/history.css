@@ -313,4 +313,40 @@
 
 @media (prefers-reduced-motion: reduce) {
   .history__insight, .history__tip { animation: none; }
+
+/* ---------- Pe scurt: 7 si 30 de zile, ultimele chestionare ---------- */
+.history-glance__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.history-glance__tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.history-glance__tile p { margin: 0; }
+.history-glance__orb { width: 40px; height: 40px; }
+.history-glance__orb[data-empty='true'] { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.history-glance__main { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+
+.history-glance__quizzes {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history-glance__quiz {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.history-glance__quiz-name { font-size: 15px; font-weight: 600; }
 }
