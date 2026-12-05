@@ -10,6 +10,7 @@ import CheckInPage from '../checkin/CheckInPage';
 import ThankYou from '../checkin/ThankYou';
 import HistoryPage from '../history/HistoryPage';
 import HomePage from '../home/HomePage';
+import JournalPage from '../journal/JournalPage';
 import Comet from './Comet';
 import SkyScene from './SkyScene';
 import TopBar from './TopBar';
@@ -21,12 +22,14 @@ const PAGES: { id: string; label: TextKey }[] = [
   { id: 'checkin', label: 'nav.checkin' },
   { id: 'home', label: 'nav.home' },
   { id: 'history', label: 'nav.history' },
+  { id: 'journal', label: 'nav.journal' },
   { id: 'games', label: 'nav.games' },
 ];
 const CHECKIN = 0;
 const HOME = 1;
 const HISTORY = 2;
-const GAMES = 3;
+const JOURNAL = 3;
+const GAMES = 4;
 
 // dupa check-in-ul zilnic, cat asteptam inainte sa mergem pe Home
 const AFTER_SAVE_MS = 1400;
@@ -178,6 +181,9 @@ function ShellPages({ name, email, today, onCheckedIn, onLogout }: PagesProps) {
             ) : page.id === 'history' ? (
               // active: cand ajungi pe pagina, reincarcam datele (poate ai adaugat check-in-uri)
               <HistoryPage active={i === HISTORY && index === HISTORY} />
+            ) : page.id === 'journal' ? (
+              // active: cand ajungi pe pagina, reincarcam intrarile
+              <JournalPage active={index === JOURNAL} />
             ) : page.id === 'games' ? (
               // key: cand pleci de pe pagina, sesiunea se opreste si data viitoare pornesti de la alegere
               <BreathePage key={index === GAMES ? 'active' : 'idle'} />

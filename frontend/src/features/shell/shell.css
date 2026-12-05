@@ -28,6 +28,7 @@
 .shell[data-page='checkin'] { --shell-a: #9fb5e6; --shell-b: #f2c9d6; --shell-c: #ffe6c4; } /* zori */
 .shell[data-page='home']    { --shell-a: #8fb8e8; --shell-b: #c5d3f0; --shell-c: #f1edf6; } /* zi senina */
 .shell[data-page='history'] { --shell-a: #a99be0; --shell-b: #f2b6c4; --shell-c: #ffd6a8; } /* apus */
+.shell[data-page='journal'] { --shell-a: #7d6fc4; --shell-b: #c79ac0; --shell-c: #f0bfa8; } /* amurg */
 .shell[data-page='games']   { --shell-a: #0e0b26; --shell-b: #241d5c; --shell-c: #4a3f8f; color: #f3f0f8; } /* seara */
 
 .shell__sky {
@@ -48,6 +49,7 @@
   transition: opacity 1s ease;
 }
 .shell[data-page='games'] .shell__stars { opacity: 1; }
+.shell[data-page='journal'] .shell__stars { opacity: 0.45; } /* la amurg apar primele stele */
 
 /* seara: panourile de sticla se intuneca si ele, ca textul sa ramana citibil */
 .shell[data-page='games'] .shell__chapters { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); }

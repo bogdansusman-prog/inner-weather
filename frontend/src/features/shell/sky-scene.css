@@ -23,6 +23,7 @@
 .shell[data-page='checkin'] .scene__body { --x: 12vw; --y: 78vh; } /* rasarit, jos in stanga */
 .shell[data-page='home']    .scene__body { --x: 20vw; --y: 16vh; } /* sus pe cer */
 .shell[data-page='history'] .scene__body { --x: 86vw; --y: 76vh; } /* apus, jos in dreapta */
+.shell[data-page='journal'] .scene__body { --x: 14vw; --y: 72vh; } /* amurg: rasare luna, jos in stanga */
 .shell[data-page='games']   .scene__body { --x: 82vw; --y: 16vh; } /* luna */
 
 .scene__sun,
@@ -55,8 +56,10 @@
 }
 
 /* noaptea (Games sau tema Midnight): luna in locul soarelui */
+.shell[data-page='journal'] .scene__sun,
 .shell[data-page='games'] .scene__sun,
 :root[data-theme='midnight'] .scene__sun { opacity: 0; }
+.shell[data-page='journal'] .scene__moon,
 .shell[data-page='games'] .scene__moon,
 :root[data-theme='midnight'] .scene__moon { opacity: 1; }
 
@@ -70,6 +73,7 @@
   animation: scene-spin 90s linear infinite;
 }
 .scene[data-weather='SUNNY'] .scene__rays { opacity: 0.9; }
+.shell[data-page='journal'] .scene__rays,
 .shell[data-page='games'] .scene__rays,
 :root[data-theme='midnight'] .scene__rays { opacity: 0; }
 @keyframes scene-spin { to { rotate: 1turn; } }
