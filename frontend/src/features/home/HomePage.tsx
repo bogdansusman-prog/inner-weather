@@ -3,6 +3,7 @@ import { averageWeather, getCheckIns, startOfDayAgo, type CheckIn } from '../../
 import { useLanguage } from '../../i18n/LanguageContext';
 import { WEATHER_TEXT } from '../checkin/weatherText';
 import AddCheckInDialog from './AddCheckInDialog';
+import QuestionnaireCard from '../questionnaire/QuestionnaireCard';
 import './home-page.css';
 
 // cat de mare trebuie sa fie diferenta ca sa spunem "mai senin" / "mai innorat"
@@ -144,7 +145,7 @@ export default function HomePage({ name, onAdded }: Props) {
         </ol>
         {trend && <p className="home-page__trend">{trend}</p>}
       </section>
-
+          <QuestionnaireCard />
       <AddCheckInDialog open={dialogOpen} onClose={() => setDialogOpen(false)} onSaved={handleSaved} />
     </div>
   );

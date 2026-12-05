@@ -1,0 +1,176 @@
+/* Chestionarele: cardul din Home si fereastra cu intrebari. Culori din tokenuri (merge si in Midnight). */
+
+/* ---------- Cardul din Home ---------- */
+.quiz-card {
+  display: grid;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.85));
+  border-radius: var(--radius-card);
+  background: var(--glass, rgba(255, 255, 255, 0.6));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(37, 33, 63, 0.1);
+}
+.quiz-card__label {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.quiz-card__hint { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.quiz-card__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+.quiz-card__option {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-soft);
+}
+@media (hover: hover) { .quiz-card__option:hover { border-color: var(--lilac); } }
+.quiz-card__option:active { transform: scale(0.98); }
+.quiz-card__option:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.quiz-card__name { font-size: 15px; font-weight: 700; }
+.quiz-card__last { color: var(--ink-soft); font-size: 13px; }
+
+/* ---------- Fereastra ---------- */
+.quiz {
+  width: min(540px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+  overflow: visible;
+}
+.quiz::backdrop {
+  background: rgba(22, 18, 58, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.quiz__card {
+  display: grid;
+  gap: 14px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 30px 28px 24px;
+  border-radius: inherit;
+  background: var(--surface-strong);
+  box-shadow: 0 30px 80px rgba(22, 18, 58, 0.35);
+  animation: quiz-in 360ms var(--ease-soft) both; /* fiecare pas intra usor */
+}
+@keyframes quiz-in { from { opacity: 0; translate: 0 10px; } }
+
+.quiz__title, .quiz__question {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+  outline: none; /* primeste focusul doar ca punct de plecare */
+}
+.quiz__title { font-size: clamp(22px, 4vw, 26px); }
+.quiz__question { font-size: clamp(19px, 3.6vw, 22px); }
+.quiz__text { margin: 0; font-size: 15px; line-height: 1.55; }
+.quiz__muted { color: var(--ink-soft); }
+.quiz__stem { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.quiz__progress {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.quiz__bar {
+  height: 6px;
+  margin-top: -6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--line);
+}
+.quiz__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lilac);
+  transition: width var(--dur-base) var(--ease-soft);
+}
+
+/* cele 4 raspunsuri: butoane mari, usor de atins */
+.quiz__answers { display: grid; gap: 8px; }
+.quiz__answer {
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 15px var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+@media (hover: hover) { .quiz__answer:hover { border-color: var(--lilac); } }
+.quiz__answer[aria-pressed='true'] { border-color: var(--violet); background: var(--selected); }
+
+.quiz__score { margin: 0; font-size: 18px; font-weight: 700; }
+.quiz__date { margin: 0; color: var(--ink-soft); font-size: 13px; }
+.quiz__credit { margin: 6px 0 0; color: var(--ink-soft); font-size: 11px; line-height: 1.45; }
+.quiz__error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 13px;
+}
+
+/* sprijinul: cald, vizibil, fara alarma */
+.quiz__support {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-control);
+  background: var(--selected);
+}
+
+.quiz__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.quiz__main {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--action);
+  color: #fff;
+  font: 600 15px var(--font);
+  cursor: pointer;
+}
+@media (hover: hover) { .quiz__main:hover { background: var(--action-hover); } }
+.quiz__link {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 14px var(--font);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.quiz :is(.quiz__main, .quiz__link, .quiz__answer):focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz__card { animation: none; }
+  .quiz__bar span { transition: none; }
+}
