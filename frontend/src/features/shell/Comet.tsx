@@ -10,6 +10,7 @@ const HOMES: Point[] = [
   { x: 0.18, y: 0.24 }, // Check-in: sus, in stanga
   { x: 0.82, y: 0.22 }, // Home: sus, in dreapta
   { x: 0.2, y: 0.76 },  // History: jos, in stanga
+  { x: 0.84, y: 0.3 },  // Journal: sus, in dreapta
   { x: 0.8, y: 0.74 },  // Games: jos, in dreapta
 ];
 

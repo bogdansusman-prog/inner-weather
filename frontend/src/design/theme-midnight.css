@@ -25,6 +25,7 @@
 :root[data-theme='midnight'] .shell[data-page='checkin'] { --shell-a: #141036; --shell-b: #3a2c75; --shell-c: #6b4a8f; }
 :root[data-theme='midnight'] .shell[data-page='home']    { --shell-a: #0e0b26; --shell-b: #1f1a52; --shell-c: #3b3180; }
 :root[data-theme='midnight'] .shell[data-page='history'] { --shell-a: #140f30; --shell-b: #33246a; --shell-c: #5e3f7e; }
+:root[data-theme='midnight'] .shell[data-page='journal'] { --shell-a: #110c2b; --shell-b: #2a1f5e; --shell-c: #4f3a7a; }
 :root[data-theme='midnight'] .shell[data-page='games']   { --shell-a: #0a0820; --shell-b: #1a1545; --shell-c: #2f2770; }
 :root[data-theme='midnight'] .shell__sky { animation: none; } /* fara trecerea din ziua intro-ului */
 :root[data-theme='midnight'] .shell__stars { opacity: 0.8; }

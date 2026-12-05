@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { downloadReport } from '../../api/export';
 import { useLanguage, type Lang } from '../../i18n/LanguageContext';
 import type { TextKey } from '../../i18n/en';
 import type { Avatar } from '../profile/avatars';
@@ -32,6 +33,18 @@ export default function SettingsDialog({ open, onClose, name, email, avatar, onA
   const { t, lang, setLang } = useLanguage();
   const { theme, setTheme } = useTheme();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // descarcarea PDF-ului: 'idle', 'busy' (se pregateste) sau 'error'
+  const [pdf, setPdf] = useState<'idle' | 'busy' | 'error'>('idle');
+
+  async function handleDownload() {
+    setPdf('busy');
+    try {
+      await downloadReport();
+      setPdf('idle');
+    } catch {
+      setPdf('error');
+    }
+  }
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   // deschidem / inchidem fereastra adevarata cand se schimba `open`
@@ -125,6 +138,11 @@ export default function SettingsDialog({ open, onClose, name, email, avatar, onA
         {/* contul: stergerea vine cand backend-ul are DELETE /api/me */}
         <section className="settings__section" aria-labelledby="settings-account">
           <h3 className="settings__label" id="settings-account">{t('settings.account')}</h3>
+          <button type="button" className="settings__download" disabled={pdf === 'busy'} onClick={handleDownload}>
+            {pdf === 'busy' ? t('settings.downloading') : t('settings.download')}
+          </button>
+          <p className="settings__hint">{t('settings.downloadHint')}</p>
+          {pdf === 'error' && <p className="settings__error" role="alert">{t('settings.downloadError')}</p>}
           <button type="button" className="settings__delete" disabled aria-describedby="settings-soon">
             {t('settings.delete')}
           </button>
