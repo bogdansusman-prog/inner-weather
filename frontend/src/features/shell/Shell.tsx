@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getMe } from '../../api/auth';
+import { getMe, type Me } from '../../api/auth';
 import { getCheckIns, startOfToday, type CheckIn, type Weather } from '../../api/checkins';
 import { ApiError } from '../../api/client';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -11,30 +11,39 @@ import ThankYou from '../checkin/ThankYou';
 import HistoryPage from '../history/HistoryPage';
 import HomePage from '../home/HomePage';
 import JournalPage from '../journal/JournalPage';
+import ClientsPage from '../therapist/ClientsPage';
 import Comet from './Comet';
 import SkyScene from './SkyScene';
 import TopBar from './TopBar';
 import { PAGE_MS, usePageNav } from './usePageNav';
 import './shell.css';
 
+type Page = { id: string; label: TextKey };
+
 // paginile aplicatiei, in ordinea in care apar la scroll
-const PAGES: { id: string; label: TextKey }[] = [
+const PAGES: Page[] = [
   { id: 'checkin', label: 'nav.checkin' },
   { id: 'home', label: 'nav.home' },
   { id: 'history', label: 'nav.history' },
   { id: 'journal', label: 'nav.journal' },
   { id: 'games', label: 'nav.games' },
 ];
+// terapeutii au in plus pagina cu clientii, la final (ca o dimineata noua)
+const THERAPIST_PAGES: Page[] = [...PAGES, { id: 'clients', label: 'nav.clients' }];
 const CHECKIN = 0;
 const HOME = 1;
 const HISTORY = 2;
 const JOURNAL = 3;
 const GAMES = 4;
+const CLIENTS = 5;
 
 // dupa check-in-ul zilnic, cat asteptam inainte sa mergem pe Home
 const AFTER_SAVE_MS = 1400;
 // cat sta multumirea pe ecran; ramane si cat trecem pe Home
 const THANKS_MS = 3000;
+
+// ce stim despre contul de terapeut (null = nu e terapeut)
+type Therapist = { status: Me['therapistStatus']; inviteCode: string | null };
 
 // cate milisecunde mai sunt pana la miezul noptii
 function msUntilMidnight() {
@@ -51,20 +60,24 @@ type Props = {
 export default function Shell({ onLogout }: Props) {
   const [name, setName] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
+  // undefined = inca intrebam serverul, null = nu e terapeut
+  const [therapist, setTherapist] = useState<Therapist | null | undefined>(undefined);
   // check-in-ul zilnic: undefined = inca intrebam serverul, null = nu s-a facut azi
   const [today, setToday] = useState<CheckIn | null | undefined>(undefined);
   // creste la fiecare miez de noapte, ca sa intrebam din nou serverul
   const [day, setDay] = useState(0);
 
-  // numele pentru avatar si meniu; daca token-ul a expirat, iesim din cont
+  // numele pentru avatar si meniu, si daca e terapeut; daca token-ul a expirat, iesim din cont
   useEffect(() => {
     getMe()
       .then((me) => {
         setName(me.name);
         setEmail(me.email);
+        setTherapist(me.role === 'THERAPIST' ? { status: me.therapistStatus, inviteCode: me.inviteCode } : null);
       })
       .catch((err) => {
         if (err instanceof ApiError && err.status === 401) onLogout();
+        else setTherapist(null); // serverul nu raspunde: aratam paginile obisnuite
       });
   }, [onLogout]);
 
@@ -92,8 +105,8 @@ export default function Shell({ onLogout }: Props) {
     return () => clearTimeout(timer);
   }, [day]);
 
-  // pana aflam raspunsul, aratam doar cerul si bara de sus
-  if (today === undefined) {
+  // pana aflam raspunsurile, aratam doar cerul si bara de sus
+  if (today === undefined || therapist === undefined) {
     return (
       <div className="shell" data-page="home">
         <div className="shell__sky" aria-hidden="true" />
@@ -102,21 +115,32 @@ export default function Shell({ onLogout }: Props) {
     );
   }
 
-  return <ShellPages name={name} email={email} today={today} onCheckedIn={setToday} onLogout={onLogout} />;
+  return (
+    <ShellPages
+      name={name}
+      email={email}
+      therapist={therapist}
+      today={today}
+      onCheckedIn={setToday}
+      onLogout={onLogout}
+    />
+  );
 }
 
 type PagesProps = {
   name: string | null;
   email: string | null;
+  therapist: Therapist | null;
   today: CheckIn | null;
   onCheckedIn: (checkIn: CheckIn) => void;
   onLogout: () => void;
 };
 
 // Paginile propriu-zise. Pornim pe Check-in doar daca nu s-a facut azi.
-function ShellPages({ name, email, today, onCheckedIn, onLogout }: PagesProps) {
+function ShellPages({ name, email, therapist, today, onCheckedIn, onLogout }: PagesProps) {
   const { t } = useLanguage();
-  const { index, goTo, handlers } = usePageNav(PAGES.length, today ? HOME : CHECKIN);
+  const pages = therapist ? THERAPIST_PAGES : PAGES;
+  const { index, goTo, handlers } = usePageNav(pages.length, today ? HOME : CHECKIN);
   // vremea check-in-ului zilnic abia salvat: cat timp e setata, aratam multumirea
   const [thanks, setThanks] = useState<Weather | null>(null);
 
@@ -136,7 +160,7 @@ function ShellPages({ name, email, today, onCheckedIn, onLogout }: PagesProps) {
   }
 
   return (
-    <div className="shell" data-page={PAGES[index].id} {...handlers}>
+    <div className="shell" data-page={pages[index].id} {...handlers}>
       {/* cerul se schimba de la o pagina la alta, ca o zi intreaga */}
       <div className="shell__sky" aria-hidden="true">
         <div className="shell__stars">
@@ -150,7 +174,7 @@ function ShellPages({ name, email, today, onCheckedIn, onLogout }: PagesProps) {
       <TopBar name={name} email={email} onLogout={onLogout} />
 
       <ul className="shell__chapters">
-        {PAGES.map((page, i) => (
+        {pages.map((page, i) => (
           <li key={page.id}>
             <button
               type="button"
@@ -169,7 +193,7 @@ function ShellPages({ name, email, today, onCheckedIn, onLogout }: PagesProps) {
         className="shell__track"
         style={{ translate: `0 ${-index * 100}dvh`, transitionDuration: `${PAGE_MS}ms` }}
       >
-        {PAGES.map((page, i) => (
+        {pages.map((page, i) => (
           // inert: paginile care nu se vad nu pot primi focus sau click
           <section key={page.id} id={page.id} className="shell__page" inert={i !== index}>
             {page.id === 'checkin' ? (
@@ -187,6 +211,9 @@ function ShellPages({ name, email, today, onCheckedIn, onLogout }: PagesProps) {
             ) : page.id === 'games' ? (
               // key: cand pleci de pe pagina, sesiunea se opreste si data viitoare pornesti de la alegere
               <BreathePage key={index === GAMES ? 'active' : 'idle'} />
+            ) : page.id === 'clients' && therapist ? (
+              // active: cand ajungi pe pagina, reincarcam clientii si cererile
+              <ClientsPage active={index === CLIENTS} status={therapist.status} inviteCode={therapist.inviteCode} />
             ) : (
               <h2 className="shell__placeholder">{t(page.label)}</h2>
             )}

@@ -160,3 +160,9 @@
   .scene__body { transition: none; }
   .scene__rays, .scene .clouds__layer, .scene__mist, .scene__meteor { animation: none !important; }
 }
+/* Clienti: soarele de dimineata, sus in stanga */
+.shell[data-page='clients'] .scene__body { --x: 14vw; --y: 20vh; }
+/* pe telefon, soarele / luna merge in dreapta, ca sa nu acopere numele clientului */
+@media (max-width: 640px) {
+  .shell[data-page='clients'] .scene__body { --x: 86vw; --y: 16vh; }
+}
