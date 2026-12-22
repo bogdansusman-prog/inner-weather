@@ -236,4 +236,13 @@ export const ro: Record<TextKey, string> = {
   'insights.none': 'Încă niciun check-in',
   'insights.quiz': '{score} din {max} · {sev} · {date}',
   'insights.notTaken': 'Necompletat încă',
+  'settings.downloadJson': 'Descarcă toate datele mele (JSON)',
+  'settings.downloadJsonHint': 'Tot ce păstrăm despre tine: check-in-uri, chestionare și jurnal, într-un singur fișier.',
+  'settings.deleteWarning': 'Asta îți șterge definitiv contul, check-in-urile, chestionarele și jurnalul. Nu se poate anula. Dacă vrei o copie, descarcă-ți întâi datele.',
+  'settings.deletePassword': 'Scrie parola ca să confirmi',
+  'settings.deleteConfirm': 'Șterge definitiv',
+  'settings.deleting': 'Se șterge…',
+  'settings.deleteCancel': 'Anulează',
+  'settings.deleteWrong': 'Parola nu e corectă.',
+  'settings.deleteError': 'Nu am putut șterge contul. Încearcă din nou.',
 };

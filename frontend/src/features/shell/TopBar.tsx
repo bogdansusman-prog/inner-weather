@@ -113,6 +113,7 @@ export default function TopBar({ name, email, onLogout }: Props) {
         email={email}
         avatar={avatar}
         onAvatarChange={changeAvatar}
+        onAccountDeleted={onLogout}
       />
     </header>
   );
