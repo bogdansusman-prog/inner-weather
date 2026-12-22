@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
+// aplicatia mobila isi inregistreaza aici device-ul pentru notificari push (Firebase)
 @RestController
 @RequestMapping("/api/push/token")
 @RequiredArgsConstructor

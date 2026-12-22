@@ -8,12 +8,14 @@ import ro.innerweather.checkin.CheckInService;
 import ro.innerweather.common.ApiException;
 import ro.innerweather.journal.JournalService;
 import ro.innerweather.questionnaire.QuestionnaireService;
+import ro.innerweather.therapist.TherapistClientLinkResponse;
 import ro.innerweather.therapist.TherapistClientLinkService;
 import ro.innerweather.therapist.TherapistProfile;
 import ro.innerweather.therapist.TherapistProfileRepository;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -43,9 +45,10 @@ public class AccountService {
                 profile == null ? null : profile.getInviteCode());
     }
 
+    // GDPR - dreptul de acces: tot ce stim despre utilizator, intr-un singur document
     @Transactional(readOnly = true)
     public DataExport export(UUID userId) {
-        var allLinks = new ArrayList<>(links.getLinksForClient(userId));
+        List<TherapistClientLinkResponse> allLinks = new ArrayList<>(links.getLinksForClient(userId));
         allLinks.addAll(links.getLinksForTherapist(userId));
 
         return new DataExport(
@@ -57,8 +60,9 @@ public class AccountService {
                 allLinks);
     }
 
-    // stergerea userului sterge in cascada (din baza de date) check-in-urile, chestionarele,
-    // jurnalul, legaturile, refresh si push token-urile; clientii unui terapeut raman, dar fara terapeut
+    // GDPR - dreptul la stergere. Baza de date sterge in cascada check-in-urile, chestionarele,
+    // jurnalul, legaturile, profilul de terapeut, refresh si push token-urile.
+    // Clientii unui terapeut sters raman, dar fara terapeut (therapist_id devine NULL).
     @Transactional
     public void delete(UUID userId, String password) {
         User user = findUser(userId);

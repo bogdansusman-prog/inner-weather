@@ -16,5 +16,6 @@ public interface TherapistClientLinkRepository extends JpaRepository<TherapistCl
 
     boolean existsByTherapistIdAndClientId(UUID therapistId, UUID clientId);
 
-    Optional<TherapistClientLink> findByClientIdAndStatus(UUID clientId, LinkStatus status);
+    // un client poate avea mai multi terapeuti acceptati; il luam pe cel mai recent
+    Optional<TherapistClientLink> findFirstByClientIdAndStatusOrderByUpdatedAtDesc(UUID clientId, LinkStatus status);
 }

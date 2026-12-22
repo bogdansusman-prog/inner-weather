@@ -13,7 +13,8 @@ public interface InsightsRepository extends JpaRepository<CheckIn, UUID> {
 
     @Query("SELECT AVG(c.energy), AVG(c.pleasantness), COUNT(c) " +
             "FROM CheckIn c WHERE c.user.id = :userId AND c.checkedInAt >= :since")
-    Object[] avgStatsAndCount(@Param("userId") UUID userId, @Param("since") Instant since);
+    // o interogare cu mai multe coloane intoarce randul impachetat intr-o lista
+    List<Object[]> avgStatsAndCount(@Param("userId") UUID userId, @Param("since") Instant since);
 
     @Query("SELECT c.emotionLabel, COUNT(c) FROM CheckIn c " +
             "WHERE c.user.id = :userId AND c.checkedInAt >= :since AND c.emotionLabel IS NOT NULL " +

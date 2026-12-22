@@ -12,6 +12,6 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     boolean existsByEmail(String email);
 
+    // clientii inregistrati cu codul unui terapeut
     List<User> findByTherapistId(UUID therapistId);
 }
-

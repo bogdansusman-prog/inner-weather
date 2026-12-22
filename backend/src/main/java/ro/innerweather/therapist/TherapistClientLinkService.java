@@ -54,6 +54,7 @@ public class TherapistClientLinkService {
         if (newStatus == LinkStatus.PENDING) {
             throw ApiException.invalidField("status", "Status must be ACCEPTED or REJECTED");
         }
+
         TherapistClientLink link = links.findById(linkId)
                 .orElseThrow(() -> ApiException.notFound("Link not found"));
 

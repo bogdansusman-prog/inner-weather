@@ -36,7 +36,7 @@ public class MeController {
                 .body(accounts.export(UUID.fromString(jwt.getSubject())));
     }
 
-    // GDPR: stergerea contului
+    // GDPR: stergerea contului, cu parola ca confirmare
     @DeleteMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal Jwt jwt,

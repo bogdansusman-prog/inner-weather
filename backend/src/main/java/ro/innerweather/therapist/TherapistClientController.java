@@ -19,6 +19,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.UUID;
 
+// doar terapeutii; fiecare cerere verifica in service ca clientul chiar e al lor
 @RestController
 @RequestMapping("/api/therapist/clients")
 @PreAuthorize("hasRole('THERAPIST')")
