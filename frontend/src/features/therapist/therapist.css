@@ -1,0 +1,253 @@
+/* Pagina terapeutului: codul, cererile, clientii si fisa unui client. Culori din tokenuri. */
+.clients {
+  width: min(720px, 100%);
+  display: grid;
+  gap: 16px;
+}
+
+/* culorile vremii, aceleasi ca in Home si History */
+.clients [data-weather='SUNNY']  { --weather-color: #ffc857; }
+.clients [data-weather='CALM']   { --weather-color: #7ddcc0; }
+.clients [data-weather='FOGGY']  { --weather-color: #b9c3d6; }
+.clients [data-weather='STORMY'] { --weather-color: #7a6cc4; }
+
+.clients__title {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+.clients__title--client { font-size: clamp(26px, 4.4vw, 36px); text-align: left; }
+
+/* cardul de sticla, ca in History */
+.clients__card {
+  display: grid;
+  gap: 12px;
+  padding: 20px 22px;
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.85));
+  border-radius: var(--radius-card);
+  background: var(--glass, rgba(255, 255, 255, 0.6));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(37, 33, 63, 0.1);
+}
+.clients__label {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.clients__text { margin: 0; font-size: 15px; line-height: 1.55; }
+.clients__muted { color: var(--ink-soft); font-size: 13px; }
+.clients__strong { margin: 0; font-size: 15px; font-weight: 700; }
+.clients__error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 13px;
+}
+
+/* codul de invitatie */
+.clients__invite {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.clients__invite p { margin: 0; }
+.clients__code {
+  margin: 4px 0 !important;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* butoane */
+.clients__button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px var(--font);
+  cursor: pointer;
+}
+.clients__button--main { border-color: transparent; background: var(--action); color: #fff; }
+@media (hover: hover) { .clients__button--main:hover:not(:disabled) { background: var(--action-hover); } }
+.clients__button:disabled, .clients__link:disabled { opacity: 0.5; cursor: default; }
+.clients__link {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 14px var(--font);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.clients :is(.clients__button, .clients__link, .clients__client, .clients__back):focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* cererile noi */
+.clients__requests, .clients__list, .clients__quizzes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.clients__request {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  font-size: 15px;
+}
+.clients__request-actions { display: flex; align-items: center; gap: 14px; }
+
+/* lista clientilor */
+.clients__client {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-soft);
+}
+@media (hover: hover) { .clients__client:hover { border-color: var(--lilac); } }
+.clients__client:active { transform: scale(0.99); }
+.clients__initial {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--action);
+  color: #fff;
+  font-weight: 700;
+}
+.clients__who { display: grid; min-width: 0; }
+.clients__name { overflow: hidden; font-size: 15px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.clients__who .clients__muted { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clients__chevron, .clients__back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clients__chevron { color: var(--ink-soft); }
+
+/* fisa clientului */
+.clients__head { display: grid; gap: 4px; }
+.clients__head .clients__muted { margin: 0; }
+.clients__back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding: 6px 10px 6px 4px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--ink-soft);
+  font: 600 14px var(--font);
+  cursor: pointer;
+}
+@media (hover: hover) { .clients__back:hover { color: var(--ink); } }
+
+/* PHQ-9 intrebarea 9: vizibil, dar fara alarma */
+.clients__alert { border-color: var(--danger); background: var(--danger-bg); }
+.clients__alert .clients__label { color: var(--danger); }
+
+/* banda vremii pe 30 de zile */
+.clients__strip {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clients__day {
+  aspect-ratio: 1 / 2.2;
+  border-radius: 6px;
+  background: var(--weather-color);
+}
+.clients__day[data-weather='NONE'] { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+.clients__strip-dates { display: flex; justify-content: space-between; color: var(--ink-soft); font-size: 12px; }
+.clients__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.clients__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.clients__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--weather-color); }
+
+/* mediile */
+.clients__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.clients__tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+.clients__tile p { margin: 0; }
+.clients__orb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), var(--weather-color) 70%);
+}
+.clients__orb[data-empty='true'] { background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
+
+/* chestionarele */
+.clients__quiz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.clients__quiz:first-child { border-top: 0; padding-top: 0; }
+.clients__flag {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.clients__privacy { margin: 0; color: var(--ink-soft); font-size: 13px; text-align: center; }
+
+@media (max-width: 520px) {
+  .clients__card { padding: 16px 14px; }
+  .clients__invite { grid-template-columns: 1fr; }
+  .clients__strip { gap: 2px; }
+  .clients__day { border-radius: 3px; }
+}

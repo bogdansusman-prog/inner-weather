@@ -12,6 +12,7 @@ const HOMES: Point[] = [
   { x: 0.2, y: 0.76 },  // History: jos, in stanga
   { x: 0.84, y: 0.3 },  // Journal: sus, in dreapta
   { x: 0.8, y: 0.74 },  // Games: jos, in dreapta
+  { x: 0.86, y: 0.72 }, // Clienti (terapeuti): jos, in dreapta
 ];
 
 const HEAD = 26; // raza aurei capului, in px

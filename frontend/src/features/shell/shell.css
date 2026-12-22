@@ -157,3 +157,15 @@
   .shell__sky { animation: none; }
   .shell__track { transition: none; }
 }
+
+/* Clienti (doar pentru terapeuti): dimineata urmatoare, cerul se lumineaza din nou */
+.shell[data-page='clients'] { --shell-a: #9cc3ea; --shell-b: #d9e6f5; --shell-c: #fbf1e6; }
+
+/* pe telefon, cu 6 pagini, numele trebuie sa incapa pe un rand */
+@media (max-width: 640px) {
+  .shell__chapters:has(> li:nth-child(6)) .shell__chapter {
+    padding: 6px 2px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+}
