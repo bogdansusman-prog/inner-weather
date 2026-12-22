@@ -9,6 +9,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -26,6 +27,13 @@ public class MeController {
     @GetMapping
     public MeResponse me(@AuthenticationPrincipal Jwt jwt) {
         return accounts.me(UUID.fromString(jwt.getSubject()));
+    }
+
+    // nume, avatar, reamintirea zilnica (toate optionale)
+    @PatchMapping
+    public MeResponse update(@AuthenticationPrincipal Jwt jwt,
+                             @Valid @RequestBody UpdateProfileRequest request) {
+        return accounts.update(UUID.fromString(jwt.getSubject()), request);
     }
 
     // GDPR: descarcarea tuturor datelor

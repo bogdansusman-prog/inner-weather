@@ -44,6 +44,12 @@
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
         </dependency>
+        <!-- notificari push (Firebase Cloud Messaging); active doar daca exista FIREBASE_CREDENTIALS -->
+        <dependency>
+            <groupId>com.google.firebase</groupId>
+            <artifactId>firebase-admin</artifactId>
+            <version>9.12.0</version>
+        </dependency>
         <dependency> <!--for pdf export-->
             <groupId>com.itextpdf</groupId>
             <artifactId>itext7-core</artifactId>

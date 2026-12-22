@@ -1,27 +1,20 @@
 package ro.innerweather.questionnaire;
 
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ro.innerweather.alert.AlertService;
 import ro.innerweather.common.ApiException;
-import ro.innerweather.therapist.TherapistClientLinkRepository;
-import ro.innerweather.therapist.LinkStatus;
-import ro.innerweather.user.User;
-import ro.innerweather.user.UserRepository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
-@Slf4j
 @Service
 @RequiredArgsConstructor
 public class QuestionnaireService {
 
     private final QuestionnaireRepository repository;
-    private final TherapistClientLinkRepository linkRepository;
-    private final UserRepository users;
+    private final AlertService alerts;
 
     @Transactional
     public QuestionnaireResponseDto submit(UUID userId, QuestionnaireRequest request) {
@@ -52,13 +45,10 @@ public class QuestionnaireService {
 
         QuestionnaireResponse saved = repository.save(response);
 
-        // PHQ-9 intrebarea 9 (autovatamare): terapeutul clientului trebuie anuntat
+        // PHQ-9 intrebarea 9 (autovatamare): terapeutul primeste o alerta + notificare push.
+        // Alerta nu contine raspunsurile; terapeutul vede chestionarul prin endpoint-ul lui.
         if (request.type() == QuestionnaireType.PHQ9 && answers.get(8) > 0) {
-            findTherapist(userId).ifPresentOrElse(
-                    therapistId -> log.warn("SUPPORT_NEEDED: user={} therapist={} phq9_q9={}",
-                            userId, therapistId, answers.get(8)),
-                    () -> log.warn("SUPPORT_NEEDED: user={} has no therapist, phq9_q9={}",
-                            userId, answers.get(8)));
+            alerts.raiseSelfHarm(userId);
         }
 
         return QuestionnaireResponseDto.from(saved);
@@ -72,13 +62,6 @@ public class QuestionnaireService {
         }
         return repository.findByUserIdOrderByTakenAtDesc(userId)
                 .stream().map(QuestionnaireResponseDto::from).toList();
-    }
-
-    // terapeutul clientului: din legatura acceptata sau din codul folosit la inregistrare
-    private Optional<UUID> findTherapist(UUID userId) {
-        return linkRepository.findFirstByClientIdAndStatusOrderByUpdatedAtDesc(userId, LinkStatus.ACCEPTED)
-                .map(link -> link.getTherapistId())
-                .or(() -> users.findById(userId).map(User::getTherapistId));
     }
 
     private Severity calculateSeverity(QuestionnaireType type, int score) {

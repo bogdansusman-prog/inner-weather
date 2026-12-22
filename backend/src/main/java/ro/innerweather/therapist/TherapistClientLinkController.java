@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,6 +36,13 @@ public class TherapistClientLinkController {
     @GetMapping("/my")
     public List<TherapistClientLinkResponse> myLinks(@AuthenticationPrincipal Jwt jwt) {
         return service.getLinksForClient(UUID.fromString(jwt.getSubject()));
+    }
+
+    // clientul se dezleaga de terapeutul activ
+    @DeleteMapping("/my")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void unlink(@AuthenticationPrincipal Jwt jwt) {
+        service.unlinkByClient(UUID.fromString(jwt.getSubject()));
     }
 
     @GetMapping("/requests")

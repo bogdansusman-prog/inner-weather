@@ -11,40 +11,31 @@ import ro.innerweather.insights.InsightsSummary;
 import ro.innerweather.questionnaire.QuestionnaireResponseDto;
 import ro.innerweather.questionnaire.QuestionnaireService;
 import ro.innerweather.questionnaire.QuestionnaireType;
-import ro.innerweather.user.User;
 import ro.innerweather.user.UserRepository;
 
 import java.time.Instant;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
-// datele clientilor vazute de terapeut; jurnalul NU e expus niciodata
+// datele clientilor vazute de terapeut; jurnalul NU e expus niciodata.
+// Un client e "al terapeutului" doar cat timp legatura lor e ACCEPTED.
 @Service
 @RequiredArgsConstructor
 public class TherapistClientService {
 
     private final UserRepository users;
     private final TherapistClientLinkRepository links;
+    private final TherapistClientLinkService linkService;
     private final CheckInService checkIns;
     private final QuestionnaireService questionnaires;
     private final InsightsService insights;
 
     @Transactional(readOnly = true)
     public List<ClientSummary> clients(UUID therapistId) {
-        Map<UUID, User> result = new LinkedHashMap<>();
-
-        // clientii inregistrati direct cu codul terapeutului
-        users.findByTherapistId(therapistId).forEach(u -> result.put(u.getId(), u));
-
-        // clientii cu legatura acceptata
-        links.findByTherapistId(therapistId).stream()
-                .filter(l -> l.getStatus() == LinkStatus.ACCEPTED)
-                .forEach(l -> users.findById(l.getClientId())
-                        .ifPresent(u -> result.put(u.getId(), u)));
-
-        return result.values().stream()
+        List<UUID> clientIds = links.findByTherapistIdAndStatus(therapistId, LinkStatus.ACCEPTED).stream()
+                .map(TherapistClientLink::getClientId)
+                .toList();
+        return users.findAllById(clientIds).stream()
                 .map(u -> new ClientSummary(u.getId(), u.getDisplayName(), u.getEmail()))
                 .toList();
     }
@@ -69,15 +60,7 @@ public class TherapistClientService {
 
     // 404 (nu 403) ca sa nu dezvaluim ca un anumit user exista
     private void requireClient(UUID therapistId, UUID clientId) {
-        boolean registeredWithCode = users.findById(clientId)
-                .map(u -> therapistId.equals(u.getTherapistId()))
-                .orElse(false);
-
-        boolean acceptedLink = links.findByTherapistIdAndClientId(therapistId, clientId)
-                .map(l -> l.getStatus() == LinkStatus.ACCEPTED)
-                .orElse(false);
-
-        if (!registeredWithCode && !acceptedLink) {
+        if (!linkService.isActiveClient(therapistId, clientId)) {
             throw ApiException.notFound("Client not found");
         }
     }

@@ -1,12 +1,9 @@
 package ro.innerweather.therapist;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import ro.innerweather.IntegrationTest;
-
-import java.util.UUID;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -16,26 +13,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 // terapeutul vede doar datele clientilor lui
 class TherapistAccessTests extends IntegrationTest {
-
-    @Autowired
-    private TherapistReviewService reviews;
-
-    // inregistreaza un terapeut si il aproba (ca adminul); intoarce token-ul si codul de invitatie
-    private String[] approvedTherapist() throws Exception {
-        String token = register("""
-                {"name": "Terapeut", "email": "%s", "password": "%s",
-                 "accountType": "THERAPIST", "licenseNumber": "CPR-1"}
-                """.formatted(uniqueEmail(), PASSWORD));
-        String code = reviews.approve(UUID.fromString(myId(token))).inviteCode();
-        return new String[]{token, code};
-    }
-
-    private String client(String inviteCode) throws Exception {
-        return register("""
-                {"name": "Client", "email": "%s", "password": "%s",
-                 "accountType": "CLIENT", "therapistCode": "%s"}
-                """.formatted(uniqueEmail(), PASSWORD, inviteCode));
-    }
 
     @Test
     void therapistSeesOwnClientData() throws Exception {
@@ -109,7 +86,7 @@ class TherapistAccessTests extends IntegrationTest {
     }
 
     @Test
-    void acceptedLinkGivesAccessAndPendingIsNotAValidDecision() throws Exception {
+    void acceptingNewTherapistEndsTheOldLink() throws Exception {
         String[] therapist = approvedTherapist();
         String[] other = approvedTherapist();
         // clientul e al primului terapeut, apoi cere legatura si cu al doilea
@@ -139,5 +116,12 @@ class TherapistAccessTests extends IntegrationTest {
         mvc.perform(get("/api/therapist/clients/" + clientId + "/check-ins")
                         .header(HttpHeaders.AUTHORIZATION, bearer(other[0])))
                 .andExpect(status().isOk());
+
+        // un singur terapeut activ: primul terapeut pierde accesul
+        mvc.perform(get("/api/therapist/clients/" + clientId + "/check-ins")
+                        .header(HttpHeaders.AUTHORIZATION, bearer(therapist[0])))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/therapist/clients").header(HttpHeaders.AUTHORIZATION, bearer(therapist[0])))
+                .andExpect(jsonPath("$.length()").value(0));
     }
 }

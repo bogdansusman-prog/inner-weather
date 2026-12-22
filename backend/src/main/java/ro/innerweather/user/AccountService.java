@@ -42,7 +42,29 @@ public class AccountService {
                 user.getDisplayName(),
                 user.getRole(),
                 profile == null ? null : profile.getStatus(),
-                profile == null ? null : profile.getInviteCode());
+                profile == null ? null : profile.getInviteCode(),
+                user.getAvatar(),
+                user.isDailyReminder());
+    }
+
+    // PATCH /api/me: schimba doar campurile trimise
+    @Transactional
+    public MeResponse update(UUID userId, UpdateProfileRequest request) {
+        User user = findUser(userId);
+        if (request.displayName() != null) {
+            String name = request.displayName().trim();
+            if (name.isEmpty()) {
+                throw ApiException.invalidField("displayName", "Name must not be empty");
+            }
+            user.setDisplayName(name);
+        }
+        if (request.avatar() != null) {
+            user.setAvatar(request.avatar());
+        }
+        if (request.dailyReminder() != null) {
+            user.setDailyReminder(request.dailyReminder());
+        }
+        return me(userId);
     }
 
     // GDPR - dreptul de acces: tot ce stim despre utilizator, intr-un singur document

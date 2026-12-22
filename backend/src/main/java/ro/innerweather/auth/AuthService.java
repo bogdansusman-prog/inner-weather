@@ -5,6 +5,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ro.innerweather.common.ApiException;
+import ro.innerweather.therapist.LinkStatus;
+import ro.innerweather.therapist.TherapistClientLink;
+import ro.innerweather.therapist.TherapistClientLinkRepository;
 import ro.innerweather.therapist.TherapistProfile;
 import ro.innerweather.therapist.TherapistProfileRepository;
 import ro.innerweather.therapist.TherapistStatus;
@@ -20,6 +23,7 @@ public class AuthService {
 
     private final UserRepository users;
     private final TherapistProfileRepository therapists;
+    private final TherapistClientLinkRepository links;
     private final RefreshTokenRepository refreshTokens;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
@@ -37,11 +41,12 @@ public class AuthService {
         user.setDisplayName(request.name().trim());
         user.setPasswordHash(passwordEncoder.encode(request.password()));
 
+        UUID therapistId = null;
         switch (request.accountType()) {
             case USER -> user.setRole(Role.USER);
             case CLIENT -> {
                 user.setRole(Role.CLIENT);
-                user.setTherapistId(findApprovedTherapist(request.therapistCode()));
+                therapistId = findApprovedTherapist(request.therapistCode());
             }
             case THERAPIST -> {
                 user.setRole(Role.THERAPIST);
@@ -50,6 +55,15 @@ public class AuthService {
         }
 
         User saved = users.save(user);
+
+        // codul de la inregistrare leaga direct clientul de terapeut (legatura acceptata)
+        if (therapistId != null) {
+            TherapistClientLink link = new TherapistClientLink();
+            link.setTherapistId(therapistId);
+            link.setClientId(saved.getId());
+            link.setStatus(LinkStatus.ACCEPTED);
+            links.save(link);
+        }
 
         if (saved.getRole() == Role.THERAPIST) {
             TherapistProfile profile = new TherapistProfile();
