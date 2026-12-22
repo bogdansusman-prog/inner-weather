@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { downloadReport } from '../../api/export';
+import { downloadAllData, downloadReport } from '../../api/export';
 import { useLanguage, type Lang } from '../../i18n/LanguageContext';
 import type { TextKey } from '../../i18n/en';
 import type { Avatar } from '../profile/avatars';
 import AvatarPicker from '../profile/AvatarPicker';
 import { useTheme, type Theme } from '../../theme/ThemeContext';
+import DeleteAccount from './DeleteAccount';
 import './settings.css';
 
 // limbile se scriu in limba lor, ca sa le gaseasca oricine
@@ -18,6 +19,9 @@ const THEMES: { id: Theme; label: TextKey }[] = [
   { id: 'midnight', label: 'settings.themeMidnight' },
 ];
 
+// cele doua descarcari: raportul PDF si toate datele (JSON)
+type Download = 'pdf' | 'json';
+
 type Props = {
   open: boolean;
   onClose: () => void;
@@ -25,27 +29,30 @@ type Props = {
   email: string | null;
   avatar: Avatar | null;
   onAvatarChange: (avatar: Avatar | null) => void;
+  onAccountDeleted: () => void; // dupa stergerea contului iesim din aplicatie
 };
 
 // Fereastra de setari: limba, tema, profilul si contul.
 // Limba si tema se schimba pe loc, fara buton de salvare.
-export default function SettingsDialog({ open, onClose, name, email, avatar, onAvatarChange }: Props) {
+export default function SettingsDialog({ open, onClose, name, email, avatar, onAvatarChange, onAccountDeleted }: Props) {
   const { t, lang, setLang } = useLanguage();
   const { theme, setTheme } = useTheme();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  // descarcarea PDF-ului: 'idle', 'busy' (se pregateste) sau 'error'
-  const [pdf, setPdf] = useState<'idle' | 'busy' | 'error'>('idle');
-
-  async function handleDownload() {
-    setPdf('busy');
-    try {
-      await downloadReport();
-      setPdf('idle');
-    } catch {
-      setPdf('error');
-    }
-  }
   const titleRef = useRef<HTMLHeadingElement>(null);
+  // ce se descarca acum si ce a esuat ultima data
+  const [busy, setBusy] = useState<Download | null>(null);
+  const [failed, setFailed] = useState<Download | null>(null);
+
+  async function handleDownload(kind: Download) {
+    setBusy(kind);
+    setFailed(null);
+    try {
+      await (kind === 'pdf' ? downloadReport() : downloadAllData());
+    } catch {
+      setFailed(kind);
+    }
+    setBusy(null);
+  }
 
   // deschidem / inchidem fereastra adevarata cand se schimba `open`
   useEffect(() => {
@@ -135,18 +142,23 @@ export default function SettingsDialog({ open, onClose, name, email, avatar, onA
           </dl>
         </section>
 
-        {/* contul: stergerea vine cand backend-ul are DELETE /api/me */}
+        {/* contul: datele tale (PDF si JSON) si stergerea */}
         <section className="settings__section" aria-labelledby="settings-account">
           <h3 className="settings__label" id="settings-account">{t('settings.account')}</h3>
-          <button type="button" className="settings__download" disabled={pdf === 'busy'} onClick={handleDownload}>
-            {pdf === 'busy' ? t('settings.downloading') : t('settings.download')}
+
+          <button type="button" className="settings__download" disabled={busy !== null} onClick={() => handleDownload('pdf')}>
+            {busy === 'pdf' ? t('settings.downloading') : t('settings.download')}
           </button>
           <p className="settings__hint">{t('settings.downloadHint')}</p>
-          {pdf === 'error' && <p className="settings__error" role="alert">{t('settings.downloadError')}</p>}
-          <button type="button" className="settings__delete" disabled aria-describedby="settings-soon">
-            {t('settings.delete')}
+
+          <button type="button" className="settings__download" disabled={busy !== null} onClick={() => handleDownload('json')}>
+            {busy === 'json' ? t('settings.downloading') : t('settings.downloadJson')}
           </button>
-          <p className="settings__hint" id="settings-soon">{t('settings.deleteSoon')}</p>
+          <p className="settings__hint">{t('settings.downloadJsonHint')}</p>
+
+          {failed && <p className="settings__error" role="alert">{t('settings.downloadError')}</p>}
+
+          <DeleteAccount onDeleted={onAccountDeleted} />
         </section>
 
         <button type="button" className="settings__done" onClick={onClose}>

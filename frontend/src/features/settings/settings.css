@@ -241,3 +241,42 @@
   cursor: pointer;
 }
 @media (hover: hover) { .picker__reset:hover { color: var(--ink); } }
+
+/* stergerea contului: avertismentul cu parola */
+.settings__danger {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1.5px solid var(--danger);
+  border-radius: var(--radius-control);
+  background: var(--danger-bg);
+}
+.settings__danger-title { margin: 0; color: var(--danger); font-size: 15px; font-weight: 700; }
+.settings__danger-text { margin: 0; font-size: 14px; line-height: 1.5; }
+.settings__field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.settings__field input {
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface-strong);
+  color: var(--ink);
+  font: 500 15px var(--font);
+}
+.settings__field input:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+.settings__field input[aria-invalid='true'] { border-color: var(--danger); }
+.settings__danger-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.settings__delete--confirm { border-color: var(--danger); background: var(--danger); color: #fff; }
+.settings__delete:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.settings__cancel {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 500 14px var(--font);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.settings__cancel:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+/* in Midnight butonul e roz deschis: textul inchis se citeste mai bine */
+:root[data-theme='midnight'] .settings__delete--confirm { color: #25213f; }

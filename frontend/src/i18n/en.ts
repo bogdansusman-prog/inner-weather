@@ -234,7 +234,15 @@ export const en = {
   'insights.none': 'No check-ins yet',
   'insights.quiz': '{score} of {max} · {sev} · {date}',
   'insights.notTaken': 'Not taken yet',
-  
+  'settings.downloadJson': 'Download all my data (JSON)',
+  'settings.downloadJsonHint': 'Everything we keep about you: check-ins, questionnaires and journal, in one file.',
+  'settings.deleteWarning': 'This deletes your account, check-ins, questionnaires and journal for good. It cannot be undone. If you want a copy, download your data first.',
+  'settings.deletePassword': 'Type your password to confirm',
+  'settings.deleteConfirm': 'Delete forever',
+  'settings.deleting': 'Deleting…',
+  'settings.deleteCancel': 'Cancel',
+  'settings.deleteWrong': 'That password is not right.',
+  'settings.deleteError': "We couldn't delete your account. Please try again.",
 } as const;
 
 // toate cheile posibile: 'nav.checkin' | 'nav.home' | ...
