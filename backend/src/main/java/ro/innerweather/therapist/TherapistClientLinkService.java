@@ -51,6 +51,9 @@ public class TherapistClientLinkService {
     // terapeutul accepta sau respinge o cerere
     @Transactional
     public TherapistClientLinkResponse updateStatus(UUID therapistId, UUID linkId, LinkStatus newStatus) {
+        if (newStatus == LinkStatus.PENDING) {
+            throw ApiException.invalidField("status", "Status must be ACCEPTED or REJECTED");
+        }
         TherapistClientLink link = links.findById(linkId)
                 .orElseThrow(() -> ApiException.notFound("Link not found"));
 
