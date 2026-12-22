@@ -32,7 +32,7 @@ Din folderul `backend/`:
 ```
 
 Baza de date porneste singura in Docker, din `backend/compose.yaml` (port 5433, baza `innerweather`, user/parola `iw`/`iw`).
-Migrarile Flyway (V1-V8) se aplica automat.
+Migrarile Flyway (V1-V9) se aplica automat.
 
 - API: http://localhost:8080
 - Swagger (documentatia interactiva): http://localhost:8080/swagger-ui.html
@@ -61,7 +61,33 @@ Parola pentru toate conturile: `demo12345`
 | client@innerweather.ro | clientul terapeutului, 30 de zile de istoric care se imbunatateste |
 | user@innerweather.ro | utilizator simplu |
 
+Terapeutul demo are o alerta nevazuta ("I need to talk") si una veche, vazuta.
+
 Datele se creeaza o singura data; la urmatoarele porniri nu se dubleaza.
+Daca vrei sa le refaci de la zero (sterge TOATE datele locale):
+```bash
+docker compose -f compose.yaml down -v
+```
+
+## Notificari push (optional)
+
+Fara cheie, aplicatia merge normal si doar scrie in log "Push notifications disabled".
+Ca sa trimita notificari reale prin Firebase Cloud Messaging:
+
+1. Pune JSON-ul de service account (il are Bogdan) in `.secrets/firebase.json`, in radacina proiectului.
+   Folderul `.secrets/` e in `.gitignore`: cheia nu se pune niciodata pe git sau pe chat.
+2. Porneste backend-ul cu calea catre fisier:
+```bash
+export FIREBASE_CREDENTIALS=../.secrets/firebase.json
+./mvnw spring-boot:run
+```
+In log trebuie sa apara `Push notifications enabled`.
+
+Ce trimite backend-ul:
+- terapeutului: o alerta cand un client raspunde peste 0 la PHQ-9 intrebarea 9 sau apasa "I need to talk"
+  (textul notificarii nu contine numele clientului, pentru ca apare si pe ecranul blocat);
+- in fiecare seara la 20:00 (ora Romaniei): reamintirea de check-in, doar celor care au reamintirea pornita
+  si nu au facut check-in in ziua respectiva.
 
 ## Pornire completa in Docker (fara Java instalat)
 
@@ -71,6 +97,7 @@ cp .env.example .env      # apoi completeaza JOURNAL_ENCRYPTION_KEY si JWT_SECRE
 docker compose up --build
 ```
 Porneste PostgreSQL si backend-ul pe http://localhost:8080. Cu `SPRING_PROFILES_ACTIVE=demo` in `.env` se creeaza si datele demo.
+Pentru notificari push in Docker: pune cheia in `.secrets/firebase.json` si completeaza `FIREBASE_CREDENTIALS` in `.env` (orice valoare nevida).
 
 ## Teste
 
@@ -91,7 +118,8 @@ Toate, in afara de `/api/auth/**` si `/api/health`, cer header-ul `Authorization
 | POST | /api/auth/login | oricine | login; dupa 5 parole gresite: 429 pentru 15 minute |
 | POST | /api/auth/refresh | oricine | token nou pe baza refresh token-ului |
 | POST | /api/auth/logout | oricine | invalideaza refresh token-ul |
-| GET | /api/me | logat | contul curent |
+| GET | /api/me | logat | contul curent (inclusiv avatar si dailyReminder) |
+| PATCH | /api/me | logat | schimba displayName (1-100), avatar (`icon:culoare`) si dailyReminder; campurile lipsa raman la fel |
 | GET | /api/me/export | logat | GDPR: toate datele contului, ca fisier JSON |
 | DELETE | /api/me | logat | GDPR: sterge contul si toate datele (cere parola) |
 | POST / GET | /api/check-ins | logat | check-in nou / lista (implicit ultimele 30 de zile) |
@@ -102,20 +130,24 @@ Toate, in afara de `/api/auth/**` si `/api/health`, cer header-ul `Authorization
 | GET | /api/insights | logat | medii pe 7/30 zile, emotii frecvente, ultimele chestionare |
 | GET | /api/export/pdf | logat | raport PDF |
 | POST / DELETE | /api/push/token | logat | inregistreaza / sterge token-ul de notificari al device-ului |
+| POST | /api/talk | logat | "I need to talk": `{"notified": true}` daca terapeutul a fost anuntat, `false` daca nu exista terapeut |
 | POST | /api/links?inviteCode= | CLIENT | cerere de legatura catre un terapeut |
 | GET | /api/links/my | logat | cererile clientului |
+| DELETE | /api/links/my | logat | clientul se dezleaga de terapeutul activ |
 | GET | /api/links/requests | logat | cererile primite de terapeut |
-| PATCH | /api/links/{id}/status?status= | terapeutul | ACCEPTED sau REJECTED |
+| PATCH | /api/links/{id}/status?status= | terapeutul | ACCEPTED sau REJECTED; la ACCEPTED, legatura veche a clientului devine ENDED |
 | GET | /api/therapist/clients | THERAPIST | clientii terapeutului |
 | GET | /api/therapist/clients/{id}/check-ins | THERAPIST | check-in-urile clientului |
 | GET | /api/therapist/clients/{id}/questionnaires | THERAPIST | chestionarele clientului |
 | GET | /api/therapist/clients/{id}/insights | THERAPIST | statisticile clientului |
+| DELETE | /api/therapist/clients/{id} | THERAPIST | terapeutul renunta la client |
+| GET | /api/therapist/alerts?unseen=true | THERAPIST | alertele terapeutului (SELF_HARM, TALK_REQUEST), cele mai noi primele |
+| PATCH | /api/therapist/alerts/{id} | THERAPIST | `{"seen": true}` marcheaza alerta ca vazuta |
 | GET | /api/admin/therapists/pending | ADMIN | terapeuti care asteapta aprobare |
 | POST | /api/admin/therapists/{id}/approve sau /reject | ADMIN | aproba / respinge un terapeut |
 
 Jurnalul unui client nu e vizibil terapeutului.
 
-## Ce nu e inca implementat
-
-Trimiterea efectiva a notificarilor push. Token-urile device-urilor se salveaza deja (`/api/push/token`),
-dar trimiterea prin Firebase Cloud Messaging are nevoie de cheia de service account a proiectului Firebase.
+Un client are cel mult un terapeut activ (legatura ACCEPTED). Clientul inregistrat cu codul terapeutului
+e legat direct; un client poate cere din nou legatura dupa ce a fost respinsa sau incheiata (ENDED).
+Alertele nu contin raspunsurile clientului, doar tipul; terapeutul vede chestionarul prin endpoint-ul lui.

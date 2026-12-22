@@ -1,5 +1,6 @@
 package ro.innerweather.therapist;
 
 public enum LinkStatus {
-    PENDING, ACCEPTED, REJECTED
+    // ENDED = legatura a fost acceptata, apoi incheiata (de client sau de terapeut)
+    PENDING, ACCEPTED, REJECTED, ENDED
 }

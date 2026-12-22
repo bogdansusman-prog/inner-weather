@@ -20,3 +20,8 @@ server:
 journal:
   encryption:
     key: ${JOURNAL_ENCRYPTION_KEY}
+
+push:
+  firebase:
+    # calea catre JSON-ul de service account Firebase; gol = notificarile push sunt dezactivate
+    credentials: ${FIREBASE_CREDENTIALS:}

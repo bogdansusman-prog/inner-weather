@@ -36,12 +36,16 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
-    @Column(name = "display_name", nullable = false, length = 80)
+    @Column(name = "display_name", nullable = false, length = 100)
     private String displayName;
 
-    // terapeutul unui client (null pentru ceilalti)
-    @Column(name = "therapist_id")
-    private UUID therapistId;
+    // avatar ales in aplicatie, format "icon:culoare" (ex. "sun:violet"); null = implicit
+    @Column(length = 32)
+    private String avatar;
+
+    // reamintirea de check-in de la ora 20:00
+    @Column(name = "daily_reminder", nullable = false)
+    private boolean dailyReminder = true;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();

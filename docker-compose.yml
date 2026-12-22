@@ -35,6 +35,10 @@ services:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
       JOURNAL_ENCRYPTION_KEY: ${JOURNAL_ENCRYPTION_KEY:?Seteaza JOURNAL_ENCRYPTION_KEY in fisierul .env}
       JWT_SECRET: ${JWT_SECRET:?Seteaza JWT_SECRET in fisierul .env}
+      # daca FIREBASE_CREDENTIALS e setata in .env, containerul citeste cheia din .secrets/firebase.json
+      FIREBASE_CREDENTIALS: ${FIREBASE_CREDENTIALS:+/secrets/firebase.json}
+    volumes:
+      - ./.secrets:/secrets:ro
 
 volumes:
   dbdata:

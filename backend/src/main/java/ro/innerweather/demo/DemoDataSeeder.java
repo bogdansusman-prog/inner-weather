@@ -7,6 +7,9 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import ro.innerweather.alert.Alert;
+import ro.innerweather.alert.AlertRepository;
+import ro.innerweather.alert.AlertType;
 import ro.innerweather.checkin.CheckIn;
 import ro.innerweather.checkin.CheckInRepository;
 import ro.innerweather.journal.EncryptionService;
@@ -52,6 +55,7 @@ public class DemoDataSeeder implements CommandLineRunner {
     private final EncryptionService encryption;
     private final QuestionnaireService questionnaireService;
     private final QuestionnaireRepository questionnaires;
+    private final AlertRepository alerts;
     private final PasswordEncoder passwordEncoder;
 
     // acelasi seed => aceleasi date la fiecare rulare
@@ -65,9 +69,9 @@ public class DemoDataSeeder implements CommandLineRunner {
             return;
         }
 
-        createUser("Admin", "admin@innerweather.ro", Role.ADMIN, null);
+        createUser("Admin", "admin@innerweather.ro", Role.ADMIN, "star:gold");
 
-        User therapist = createUser("Dr. Ana Popescu", "terapeut@innerweather.ro", Role.THERAPIST, null);
+        User therapist = createUser("Dr. Ana Popescu", "terapeut@innerweather.ro", Role.THERAPIST, "owl:lilac");
         TherapistProfile profile = new TherapistProfile();
         profile.setUserId(therapist.getId());
         profile.setLicenseNumber("CPR-12345");
@@ -76,20 +80,20 @@ public class DemoDataSeeder implements CommandLineRunner {
         therapists.save(profile);
 
         // un terapeut in asteptare, ca adminul sa aiba ce aproba in demo
-        User pending = createUser("Mihai Ionescu", "terapeut2@innerweather.ro", Role.THERAPIST, null);
+        User pending = createUser("Mihai Ionescu", "terapeut2@innerweather.ro", Role.THERAPIST, "moon:sky");
         TherapistProfile pendingProfile = new TherapistProfile();
         pendingProfile.setUserId(pending.getId());
         pendingProfile.setLicenseNumber("CPR-67890");
         therapists.save(pendingProfile);
 
-        User client = createUser("Maria Client", "client@innerweather.ro", Role.CLIENT, therapist.getId());
+        User client = createUser("Maria Client", "client@innerweather.ro", Role.CLIENT, "sun:violet");
         TherapistClientLink link = new TherapistClientLink();
         link.setTherapistId(therapist.getId());
         link.setClientId(client.getId());
         link.setStatus(LinkStatus.ACCEPTED);
         links.save(link);
 
-        User user = createUser("Andrei User", "user@innerweather.ro", Role.USER, null);
+        User user = createUser("Andrei User", "user@innerweather.ro", Role.USER, "cloud:mint");
 
         // clientul: incepe greu si se imbunatateste (bun pentru grafice)
         seedCheckIns(client, -0.5, 0.6);
@@ -101,6 +105,10 @@ public class DemoDataSeeder implements CommandLineRunner {
                 new String[]{"O zi buna", "Am iesit la plimbare si am dormit 8 ore. Diferenta se simte."},
                 new String[]{"Sesiunea", "Emotii mari inainte de examen, dar am folosit exercitiile de respiratie."}));
 
+        // alerte pentru pagina terapeutului: una veche, vazuta, si una noua, nevazuta (badge)
+        createAlert(client.getId(), therapist.getId(), AlertType.SELF_HARM, 25, true);
+        createAlert(client.getId(), therapist.getId(), AlertType.TALK_REQUEST, 1, false);
+
         // userul simplu: relativ stabil
         seedCheckIns(user, 0.1, 0.2);
         seedJournal(user, List.<String[]>of(
@@ -109,14 +117,26 @@ public class DemoDataSeeder implements CommandLineRunner {
         log.info("Demo data created. Password for all accounts: {} | therapist invite code: {}", PASSWORD, INVITE_CODE);
     }
 
-    private User createUser(String name, String email, Role role, UUID therapistId) {
+    private User createUser(String name, String email, Role role, String avatar) {
         User u = new User();
         u.setDisplayName(name);
         u.setEmail(email);
         u.setPasswordHash(passwordEncoder.encode(PASSWORD));
         u.setRole(role);
-        u.setTherapistId(therapistId);
+        u.setAvatar(avatar);
         return users.save(u);
+    }
+
+    private void createAlert(UUID clientId, UUID therapistId, AlertType type, int daysAgo, boolean seen) {
+        Alert alert = new Alert();
+        alert.setClientId(clientId);
+        alert.setTherapistId(therapistId);
+        alert.setType(type);
+        alert.setCreatedAt(Instant.now().minus(daysAgo, ChronoUnit.DAYS));
+        if (seen) {
+            alert.setSeenAt(alert.getCreatedAt().plus(2, ChronoUnit.HOURS));
+        }
+        alerts.save(alert);
     }
 
     // 30 de zile, 1-2 check-in-uri pe zi; starea creste liniar de la `start` la `end`

@@ -10,6 +10,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
+import ro.innerweather.therapist.TherapistReviewService;
 
 import java.util.UUID;
 
@@ -29,6 +30,9 @@ public abstract class IntegrationTest {
 
     @Autowired
     private WebApplicationContext context;
+
+    @Autowired
+    private TherapistReviewService therapistReviews;
 
     protected MockMvc mvc;
 
@@ -76,5 +80,23 @@ public abstract class IntegrationTest {
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         return JsonPath.read(body, "$.id");
+    }
+
+    // inregistreaza un terapeut si il aproba (ca adminul); intoarce {token, cod de invitatie}
+    protected String[] approvedTherapist() throws Exception {
+        String token = register("""
+                {"name": "Terapeut", "email": "%s", "password": "%s",
+                 "accountType": "THERAPIST", "licenseNumber": "CPR-1"}
+                """.formatted(uniqueEmail(), PASSWORD));
+        String code = therapistReviews.approve(UUID.fromString(myId(token))).inviteCode();
+        return new String[]{token, code};
+    }
+
+    // client inregistrat cu codul terapeutului (legatura e acceptata direct); intoarce token-ul
+    protected String client(String inviteCode) throws Exception {
+        return register("""
+                {"name": "Client", "email": "%s", "password": "%s",
+                 "accountType": "CLIENT", "therapistCode": "%s"}
+                """.formatted(uniqueEmail(), PASSWORD, inviteCode));
     }
 }
