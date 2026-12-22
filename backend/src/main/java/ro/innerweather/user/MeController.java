@@ -1,15 +1,18 @@
 package ro.innerweather.user;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
-import ro.innerweather.therapist.TherapistProfile;
-import ro.innerweather.therapist.TherapistProfileRepository;
 
 import java.util.UUID;
 
@@ -18,25 +21,26 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class MeController {
 
-    private final UserRepository users;
-    private final TherapistProfileRepository therapists;
+    private final AccountService accounts;
 
     @GetMapping
     public MeResponse me(@AuthenticationPrincipal Jwt jwt) {
-        UUID id = UUID.fromString(jwt.getSubject());
-        User user = users.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
+        return accounts.me(UUID.fromString(jwt.getSubject()));
+    }
 
-        TherapistProfile profile = user.getRole() == Role.THERAPIST
-                ? therapists.findById(id).orElse(null)
-                : null;
+    // GDPR: descarcarea tuturor datelor
+    @GetMapping("/export")
+    public ResponseEntity<DataExport> export(@AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"inner-weather-data.json\"")
+                .body(accounts.export(UUID.fromString(jwt.getSubject())));
+    }
 
-        return new MeResponse(
-                user.getId(),
-                user.getEmail(),
-                user.getDisplayName(),
-                user.getRole(),
-                profile == null ? null : profile.getStatus(),
-                profile == null ? null : profile.getInviteCode());
+    // GDPR: stergerea contului
+    @DeleteMapping
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@AuthenticationPrincipal Jwt jwt,
+                       @Valid @RequestBody DeleteAccountRequest request) {
+        accounts.delete(UUID.fromString(jwt.getSubject()), request.password());
     }
 }
