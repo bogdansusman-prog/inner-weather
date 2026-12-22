@@ -228,4 +228,12 @@ export const ro: Record<TextKey, string> = {
   'gad.q5': 'O neliniște excesivă, din cauza căreia v-a fost dificil să stați liniștit',
   'gad.q6': 'Apariția ușoară a enervării sau iritabilității',
   'gad.q7': 'Un sentiment de teamă ca și cum s-ar putea întâmpla ceva groaznic',
+  'insights.title': 'Pe scurt',
+  'insights.week': 'Ultimele 7 zile',
+  'insights.month': 'Ultimele 30 de zile',
+  'insights.count': '{n} check-in-uri',
+  'insights.countOne': '1 check-in',
+  'insights.none': 'Încă niciun check-in',
+  'insights.quiz': '{score} din {max} · {sev} · {date}',
+  'insights.notTaken': 'Necompletat încă',
 };

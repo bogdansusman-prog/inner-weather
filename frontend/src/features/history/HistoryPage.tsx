@@ -5,6 +5,7 @@ import type { TextKey } from '../../i18n/en';
 import { WEATHER_TEXT } from '../checkin/weatherText';
 import CalendarView from './CalendarView';
 import DayView from './DayView';
+import InsightsCard from './InsightsCard';
 import { countWeathers, mainWeather } from './tips';
 import WeatherDonut from './WeatherDonut';
 import { addDays, averagePleasantness, periodStart, shiftPeriod, startOfDay, type Period } from './dates';
@@ -193,9 +194,11 @@ export default function HistoryPage({ active }: Props) {
                 <p className="history__tip-text">{t(`tips.${period}.${main}`)}</p>
               </div>
             </div>
-          </section>
+                    </section>
         )}
       </div>
+
+      <InsightsCard active={active} />
     </div>
   );
 }
