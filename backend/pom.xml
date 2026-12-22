@@ -161,7 +161,6 @@
                 <configuration>
                     <source>21</source>
                     <target>21</target>
-                    <compilerVersion>21</compilerVersion>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>

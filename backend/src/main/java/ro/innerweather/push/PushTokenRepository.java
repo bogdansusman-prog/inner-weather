@@ -8,4 +8,6 @@ import java.util.UUID;
 public interface PushTokenRepository extends JpaRepository<PushToken, UUID> {
     List<PushToken> findByUserId(UUID userId);
     void deleteByUserIdAndToken(UUID userId, String token);
+
+    boolean existsByUserIdAndToken(UUID userId, String token);
 }

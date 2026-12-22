@@ -1,3 +1,4 @@
 *serviceAccount*.json
 *firebase-adminsdk*.json
-.secrets/
+.secrets/*.zip
+.env

@@ -1,10 +1,9 @@
 package ro.innerweather.therapist;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
+import ro.innerweather.common.ApiException;
 import ro.innerweather.user.User;
 import ro.innerweather.user.UserRepository;
 
@@ -50,7 +49,7 @@ public class TherapistReviewService {
 
     private TherapistProfile find(UUID userId) {
         return therapists.findById(userId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Therapist not found"));
+                .orElseThrow(() -> ApiException.notFound("Therapist not found"));
     }
 
     private String newInviteCode() {

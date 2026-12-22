@@ -24,8 +24,8 @@ public class InsightsService {
         Instant since7d = now.minus(7, ChronoUnit.DAYS);
         Instant since30d = now.minus(30, ChronoUnit.DAYS);
 
-        Object[] stats7d = insightsRepository.avgStatsAndCount(userId, since7d);
-        Object[] stats30d = insightsRepository.avgStatsAndCount(userId, since30d);
+        Object[] stats7d = insightsRepository.avgStatsAndCount(userId, since7d).get(0);
+        Object[] stats30d = insightsRepository.avgStatsAndCount(userId, since30d).get(0);
 
         InsightsSummary.CheckInStats checkInStats = new InsightsSummary.CheckInStats(
                 toDouble(stats7d[0]),

@@ -36,49 +36,49 @@ public class PdfExportService {
              PdfDocument pdf = new PdfDocument(writer);
              Document doc = new Document(pdf)) {
 
-            doc.add(new Paragraph("Inner Weather — Raport personal")
+            doc.add(new Paragraph("Inner Weather - Raport personal")
                     .setBold().setFontSize(18));
             doc.add(new Paragraph("Generat la: " + FMT.format(java.time.Instant.now())));
             doc.add(new Paragraph(" "));
 
-            // Sumar insights
+            // Sumar insights (fontul standard al PDF-ului nu are diacritice, de aceea textul e fara ele)
             InsightsSummary summary = insightsService.getSummary(userId);
             doc.add(new Paragraph("Statistici (ultimele 7 zile)").setBold().setFontSize(14));
             doc.add(new Paragraph("Check-in-uri: " + summary.checkIn().totalCheckIns7d()));
             if (summary.checkIn().avgEnergy7d() != null) {
-                doc.add(new Paragraph(String.format("Energie medie: %.1f", summary.checkIn().avgEnergy7d())));
-                doc.add(new Paragraph(String.format("Plăcere medie: %.1f", summary.checkIn().avgPleasantness7d())));
+                doc.add(new Paragraph(String.format("Energie medie: %.2f", summary.checkIn().avgEnergy7d())));
+                doc.add(new Paragraph(String.format("Placere medie: %.2f", summary.checkIn().avgPleasantness7d())));
             }
 
             if (summary.latestPhq9() != null) {
                 doc.add(new Paragraph(" "));
                 doc.add(new Paragraph("Ultimul PHQ-9").setBold().setFontSize(14));
-                doc.add(new Paragraph("Scor: " + summary.latestPhq9().score() + " — " + summary.latestPhq9().severity()));
+                doc.add(new Paragraph("Scor: " + summary.latestPhq9().score() + " - " + summary.latestPhq9().severity()));
             }
 
             if (summary.latestGad7() != null) {
                 doc.add(new Paragraph(" "));
                 doc.add(new Paragraph("Ultimul GAD-7").setBold().setFontSize(14));
-                doc.add(new Paragraph("Scor: " + summary.latestGad7().score() + " — " + summary.latestGad7().severity()));
+                doc.add(new Paragraph("Scor: " + summary.latestGad7().score() + " - " + summary.latestGad7().severity()));
             }
 
             // Tabel check-in-uri
             doc.add(new Paragraph(" "));
-            doc.add(new Paragraph("Istoric check-in-uri (ultimele 30)").setBold().setFontSize(14));
+            doc.add(new Paragraph("Istoric check-in-uri (cele mai recente 30)").setBold().setFontSize(14));
 
             List<CheckIn> checkIns = checkInRepository
                     .findByUserIdAndCheckedInAtBetweenOrderByCheckedInAtAsc(
                             userId,
                             java.time.Instant.now().minus(30, java.time.temporal.ChronoUnit.DAYS),
                             java.time.Instant.now())
-                    .stream().limit(30).toList();
+                    .reversed().stream().limit(30).toList(); // cele mai noi primele
 
             if (!checkIns.isEmpty()) {
                 Table table = new Table(4);
                 table.addCell(new Cell().add(new Paragraph("Data").setBold()));
                 table.addCell(new Cell().add(new Paragraph("Energie").setBold()));
-                table.addCell(new Cell().add(new Paragraph("Plăcere").setBold()));
-                table.addCell(new Cell().add(new Paragraph("Emoție").setBold()));
+                table.addCell(new Cell().add(new Paragraph("Placere").setBold()));
+                table.addCell(new Cell().add(new Paragraph("Emotie").setBold()));
 
                 for (CheckIn c : checkIns) {
                     table.addCell(FMT.format(c.getCheckedInAt()));
