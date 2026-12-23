@@ -288,4 +288,11 @@ export const ro: Record<TextKey, string> = {
   'talk.noTherapistHint': 'Poți vorbi chiar acum cu cineva la una dintre aceste linii gratuite sau poți scrie cuiva în care ai încredere.',
   'talk.toldErrorTitle': 'Nu am putut ajunge la terapeutul tău',
   'talk.toldErrorHint': 'Ceva nu a mers la noi. Dacă ai nevoie de cineva chiar acum, te rugăm să suni la o linie de sprijin.',
+  'settings.save': 'Salvează',
+  'settings.saving': 'Se salvează…',
+  'settings.saved': 'Salvat',
+  'settings.saveError': 'Nu am putut salva. Încearcă din nou.',
+  'settings.notifications': 'Notificări',
+  'settings.reminder': 'Reamintire zilnică',
+  'settings.reminderHint': 'O amintire blândă la ora 20:00, doar în zilele în care nu ai făcut încă check-in.',
 };

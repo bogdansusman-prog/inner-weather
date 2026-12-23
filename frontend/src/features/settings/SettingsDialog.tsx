@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Profile, ProfilePatch } from '../../api/auth';
 import { downloadAllData, downloadReport } from '../../api/export';
 import { useLanguage, type Lang } from '../../i18n/LanguageContext';
 import type { TextKey } from '../../i18n/en';
@@ -6,6 +7,7 @@ import type { Avatar } from '../profile/avatars';
 import AvatarPicker from '../profile/AvatarPicker';
 import { useTheme, type Theme } from '../../theme/ThemeContext';
 import DeleteAccount from './DeleteAccount';
+import { NameField, ReminderToggle } from './ProfileFields';
 import './settings.css';
 
 // limbile se scriu in limba lor, ca sa le gaseasca oricine
@@ -25,16 +27,16 @@ type Download = 'pdf' | 'json';
 type Props = {
   open: boolean;
   onClose: () => void;
-  name: string | null;
-  email: string | null;
+  profile: Profile | null;
   avatar: Avatar | null;
   onAvatarChange: (avatar: Avatar | null) => void;
+  onUpdate: (patch: ProfilePatch) => Promise<void>; // salveaza numele / reamintirea pe server
   onAccountDeleted: () => void; // dupa stergerea contului iesim din aplicatie
 };
 
 // Fereastra de setari: limba, tema, profilul si contul.
 // Limba si tema se schimba pe loc, fara buton de salvare.
-export default function SettingsDialog({ open, onClose, name, email, avatar, onAvatarChange, onAccountDeleted }: Props) {
+export default function SettingsDialog({ open, onClose, profile, avatar, onAvatarChange, onUpdate, onAccountDeleted }: Props) {
   const { t, lang, setLang } = useLanguage();
   const { theme, setTheme } = useTheme();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -126,21 +128,30 @@ export default function SettingsDialog({ open, onClose, name, email, avatar, onA
           </div>
         </section>
 
-        {/* profilul: deocamdata doar il aratam */}
+        {/* profilul: avatarul, numele si reamintirea se salveaza pe server */}
         <section className="settings__section" aria-labelledby="settings-profile">
           <h3 className="settings__label" id="settings-profile">{t('settings.profile')}</h3>
-          <AvatarPicker avatar={avatar} initial={name ? name.trim().charAt(0).toUpperCase() : ''} onChange={onAvatarChange} />
+          <AvatarPicker
+            avatar={avatar}
+            initial={profile ? profile.name.trim().charAt(0).toUpperCase() : ''}
+            onChange={onAvatarChange}
+          />
+          {profile && <NameField key={profile.name} name={profile.name} onSave={onUpdate} />}
           <dl className="settings__profile">
             <div>
-              <dt>{t('settings.name')}</dt>
-              <dd>{name ?? '–'}</dd>
-            </div>
-            <div>
               <dt>{t('settings.email')}</dt>
-              <dd>{email ?? '–'}</dd>
+              <dd>{profile?.email ?? '–'}</dd>
             </div>
           </dl>
         </section>
+
+        {/* notificarile */}
+        {profile && (
+          <section className="settings__section" aria-labelledby="settings-notifications">
+            <h3 className="settings__label" id="settings-notifications">{t('settings.notifications')}</h3>
+            <ReminderToggle on={profile.dailyReminder} onSave={onUpdate} />
+          </section>
+        )}
 
         {/* contul: datele tale (PDF si JSON) si stergerea */}
         <section className="settings__section" aria-labelledby="settings-account">

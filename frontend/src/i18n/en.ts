@@ -286,6 +286,13 @@ export const en = {
   'talk.noTherapistHint': 'You can talk to someone right now on one of these free lines, or write to someone you trust.',
   'talk.toldErrorTitle': "We couldn't reach your therapist",
   'talk.toldErrorHint': 'Something went wrong on our side. If you need someone right now, please call a helpline.',
+  'settings.save': 'Save',
+  'settings.saving': 'Saving…',
+  'settings.saved': 'Saved',
+  'settings.saveError': "We couldn't save that. Please try again.",
+  'settings.notifications': 'Notifications',
+  'settings.reminder': 'Daily check-in reminder',
+  'settings.reminderHint': "A gentle nudge at 8 pm, only on days you haven't checked in yet.",
 } as const;
 
 // toate cheile posibile: 'nav.checkin' | 'nav.home' | ...
