@@ -1,0 +1,358 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Stari - legatura client-terapeut" id="page1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c1" value="Diagrama de stări – legătura client–terapeut (LinkStatus)" style="text;html=1;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=18;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="300" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;PENDING&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;cerere trimisă, așteaptă terapeutul&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="280" width="190" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;ACCEPTED&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;terapeutul activ al clientului&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="620" y="140" width="210" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="&lt;b&gt;REJECTED&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;terapeutul a refuzat&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="620" y="440" width="210" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="&lt;b&gt;ENDED&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;legătură încheiată&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="950" y="280" width="190" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="160" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="clientul trimite codul&lt;br/&gt;(POST /api/links)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="înregistrare cu codul terapeutului" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c4">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="terapeutul acceptă" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry x="-0.10" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="terapeutul refuză" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c3" target="c5">
+          <mxGeometry x="-0.10" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="clientul se dezleagă (DELETE /api/links/my)&lt;br/&gt;sau terapeutul renunță la client&lt;br/&gt;sau clientul acceptă alt terapeut" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c4" target="c6">
+          <mxGeometry x="0.10" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="clientul cere din nou" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.0000;exitY=0.7812;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c3">
+          <mxGeometry x="-0.40" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="345" y="490"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="clientul cere din nou" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7895;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c3">
+          <mxGeometry x="-0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1045" y="400"/><mxPoint x="400" y="400"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" value="Regulă: un client are cel mult o legătură ACCEPTED (index unic în baza de date).&lt;br/&gt;Doar cu o legătură ACCEPTED terapeutul vede check-in-urile, chestionarele&lt;br/&gt;și primește alertele clientului. Jurnalul nu e vizibil niciodată." style="shape=note;size=14;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="560" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Stari - cont terapeut" id="page2">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="460" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c1" value="Diagrama de stări – contul de terapeut (TherapistStatus)" style="text;html=1;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=18;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="960" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="200" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;PENDING&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;contul există, fără cod de invitație;&lt;br/&gt;pagina Clients arată „Waiting for approval”&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="220" y="172" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;APPROVED&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;primește codul de invitație (ex. SKY247);&lt;br/&gt;vede clienții, cererile și alertele&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="640" y="80" width="300" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="&lt;b&gt;REJECTED&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;pagina Clients arată „Not approved”&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="640" y="280" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="înregistrare ca terapeut&lt;br/&gt;(număr de licență)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="adminul aprobă&lt;br/&gt;(POST /api/admin/therapists/{id}/approve)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=1.0000;exitY=0.2250;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="540" y="190"/><mxPoint x="540" y="120"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="adminul respinge" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=1.0000;exitY=0.7875;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c5">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="540" y="235"/><mxPoint x="540" y="315"/></Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Stari - alerta" id="page3">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c1" value="Diagrama de stări – alerta pentru terapeut" style="text;html=1;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=18;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="960" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="200" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;Nevăzută&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;seenAt = null&lt;br/&gt;apare în „Needs your attention”&lt;br/&gt;+ notificare push&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="170" width="230" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;Văzută&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;seenAt = data la care&lt;br/&gt;a fost marcată&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="720" y="170" width="200" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="" style="shape=endState;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="380" width="28" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="PHQ-9 întrebarea 9 &gt; 0 (SELF_HARM)&lt;br/&gt;sau „Let my therapist know” (TALK_REQUEST)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry x="0.10" relative="1" as="geometry"><mxPoint y="-30" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="Mark as seen&lt;br/&gt;(PATCH { seen: true })" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=1.0000;exitY=0.2976;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.2976;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="marcată din nou nevăzută&lt;br/&gt;(PATCH { seen: false })" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.0000;exitY=0.7738;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.7738;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry"><mxPoint y="14" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="contul clientului sau al&lt;br/&gt;terapeutului e șters" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.4700;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c5">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="Anti-spam: dacă există deja o cerere TALK_REQUEST&lt;br/&gt;nevăzută din ultimele 10 minute, „Let my therapist know”&lt;br/&gt;nu creează o alertă nouă." style="shape=note;size=14;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="380" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Stari - notificari" id="page4">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c1" value="Diagrama de stări – notificările push pe un browser" style="text;html=1;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=18;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1020" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="205" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;Se verifică&lt;/b&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="150" y="190" width="170" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;Nesuportate&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;browserul nu are Push API&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="450" y="60" width="230" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="&lt;b&gt;Oprite&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;buton „Turn on notifications”&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="450" y="190" width="230" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="&lt;b&gt;Pornite&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;token salvat pe server&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="190" width="220" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;Blocate&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;utilizatorul a refuzat permisiunea&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="450" y="360" width="230" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="nu e suportat" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry x="0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="235" y="92"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="permisiune nedată / fără token" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c3" target="c5">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="permisiune + token salvat" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c6">
+          <mxGeometry x="0.64" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="235" y="325"/><mxPoint x="910" y="325"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="permisiune refuzată" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.2941;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c7">
+          <mxGeometry x="0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="200" y="392"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="Allow + getToken + POST /api/push/token" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=1.0000;exitY=0.2344;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.2344;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry x="0.00" relative="1" as="geometry"><mxPoint y="-14" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="Turn off sau Log out&lt;br/&gt;(DELETE /api/push/token)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.0000;exitY=0.7812;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.7812;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c5">
+          <mxGeometry x="0.00" relative="1" as="geometry"><mxPoint y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="Block în fereastra browserului" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c7">
+          <mxGeometry x="-0.44" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Stari - check-in zilnic" id="page5">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c1" value="Diagrama de stări – check-in-ul zilnic în aplicație (Shell)" style="text;html=1;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=18;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="225" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;Se încarcă&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;GET /api/me și&lt;br/&gt;check-in-urile de azi&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="140" y="205" width="180" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;Check-in deschis&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;pagina Check-in&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="420" y="90" width="200" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="&lt;b&gt;Se salvează&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;POST /api/check-ins&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="700" y="90" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="&lt;b&gt;Mulțumire&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;ThankYou (1,4 s)&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="940" y="90" width="200" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;Home&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;check-in-ul de azi e făcut&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="700" y="300" width="200" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="nu s-a făcut azi" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry x="0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="230" y="122"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="s-a făcut deja azi" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c7">
+          <mxGeometry x="0.10" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="230" y="332"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="atinge harta" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c4" target="c5">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="201 Created" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="eroare (încearcă din nou)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c4">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="785" y="190"/><mxPoint x="520" y="190"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="după 1,4 s" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c7">
+          <mxGeometry x="-0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1040" y="332"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="miezul nopții: o zi nouă" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.3000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2500;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c4">
+          <mxGeometry x="0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="760" y="250"/><mxPoint x="470" y="250"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" value="Check-in-ul de azi se află de la server, deci starea e aceeași după logout&lt;br/&gt;sau pe alt dispozitiv. Din Home se pot adăuga oricând check-in-uri în plus;&lt;br/&gt;primul din zi e cel zilnic." style="shape=note;size=14;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="560" height="70" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Stari - chestionar" id="page6">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c1" value="Diagrama de stări – fereastra unui chestionar (PHQ-9 / GAD-7)" style="text;html=1;whiteSpace=wrap;fontColor=#000000;fontFamily=Helvetica;fontSize=18;align=center;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1200" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="" style="ellipse;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="215" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;Închis&lt;/b&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="200" width="120" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;Introducere&lt;/b&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="300" y="200" width="150" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="&lt;b&gt;Întrebarea n&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;n = 1 … 9 (PHQ-9)&lt;br/&gt;sau 1 … 7 (GAD-7)&lt;br/&gt;4 răspunsuri, 0–3 puncte&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="530" y="180" width="190" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="c6" value="&lt;b&gt;Se trimite&lt;/b&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="800" y="200" width="140" height="54" as="geometry"/>
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;Rezultat&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;scor, severitate,&lt;br/&gt;„nu e un diagnostic”&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="120" width="190" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="c8" value="&lt;b&gt;Sprijin + rezultat&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;span style=&quot;font-size:11px&quot;&gt;PHQ-9 întrebarea 9 &gt; 0:&lt;br/&gt;mesaj cald, „Talk to someone&lt;br/&gt;now”, 112, apoi scorul&lt;/span&gt;" style="rounded=1;arcSize=30;html=1;whiteSpace=wrap;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fillColor=#FFFFFF;fontSize=12;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="300" width="190" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="alege PHQ-9&lt;br/&gt;sau GAD-7" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Start (n = 1)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c4" target="c5">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="răspuns, n &lt; total → n + 1" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.3684;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6842;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c5">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="600" y="140"/><mxPoint x="660" y="140"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="Back (n = 1)" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.0000;exitY=0.8511;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.8333;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c4">
+          <mxGeometry x="0.00" relative="1" as="geometry"><mxPoint y="16" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="ultimul răspuns" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="201 / sau eroare:&lt;br/&gt;rezultat calculat local" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c7">
+          <mxGeometry x="0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="870" y="152"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="needsSupport" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c8">
+          <mxGeometry x="0.20" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="870" y="342"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="Close" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1115" y="70"/><mxPoint x="170" y="70"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="Close" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c8" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1115" y="460"/><mxPoint x="170" y="460"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="Close" style="html=1;rounded=0;strokeColor=#000000;fontColor=#000000;fontFamily=Helvetica;fontSize=11;labelBackgroundColor=#FFFFFF;edgeStyle=none;endArrow=open;endSize=10;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.8333;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c3">
+          <mxGeometry x="0.00" relative="1" as="geometry">
+            <Array as="points"><mxPoint x="375" y="300"/><mxPoint x="200" y="300"/></Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

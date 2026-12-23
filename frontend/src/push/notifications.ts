@@ -1,4 +1,4 @@
-import { deleteToken, getToken } from 'firebase/messaging';
+import { deleteToken, getToken, type Messaging } from 'firebase/messaging';
 import { registerPushToken, unregisterPushToken } from '../api/push';
 import { getMessagingIfSupported, VAPID_KEY } from './firebase';
 
@@ -26,12 +26,44 @@ function saveToken(token: string | null) {
   }
 }
 
-// in ce stare sunt notificarile pe acest browser
+// In ce stare sunt notificarile pe acest browser.
+// 'on' doar daca serverul a primit chiar acum token-ul curent, nu doar pentru ca l-am salvat candva.
 export async function pushStatus(): Promise<PushStatus> {
   if (!('serviceWorker' in navigator) || !('Notification' in window)) return 'unsupported';
   if (!(await getMessagingIfSupported())) return 'unsupported';
   if (Notification.permission === 'denied') return 'denied';
-  return Notification.permission === 'granted' && savedToken() ? 'on' : 'off';
+  return (await syncPushToken()) ? 'on' : 'off';
+}
+
+async function currentToken(messaging: Messaging) {
+  // daca worker-ul e deja inregistrat, register() il intoarce pe cel existent
+  const registration = await navigator.serviceWorker.register(WORKER_URL);
+  return getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: registration });
+}
+
+// La pornirea aplicatiei (logat) si cand se deschid setarile: Firebase schimba token-ul din cand
+// in cand, iar serverul il sterge daca a devenit invalid. Trimitem din nou token-ul curent ca
+// serverul sa aiba mereu unul valid. Intoarce true daca serverul l-a primit.
+// Nu arunca erori: la urmatoarea pornire incercam iar.
+export async function syncPushToken(): Promise<boolean> {
+  const saved = savedToken();
+  if (!saved || !('Notification' in window) || Notification.permission !== 'granted') return false;
+  try {
+    const messaging = await getMessagingIfSupported();
+    if (!messaging) return false;
+    const token = await currentToken(messaging);
+    await registerPushToken(token); // acelasi token de doua ori nu se dubleaza pe server
+    if (token !== saved) {
+      saveToken(token);
+      await unregisterPushToken(saved).catch(() => {
+        // nu e grav: serverul il sterge singur cand Firebase il respinge
+      });
+    }
+    return true;
+  } catch {
+    // fara retea sau Firebase indisponibil
+    return false;
+  }
 }
 
 // Porneste notificarile: cere voie, ia token-ul de la Firebase si il da serverului.
@@ -43,8 +75,7 @@ export async function enablePush(): Promise<PushStatus> {
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') return permission === 'denied' ? 'denied' : 'off';
 
-  const registration = await navigator.serviceWorker.register(WORKER_URL);
-  const token = await getToken(messaging, { vapidKey: VAPID_KEY, serviceWorkerRegistration: registration });
+  const token = await currentToken(messaging);
   await registerPushToken(token);
   saveToken(token);
   return 'on';
