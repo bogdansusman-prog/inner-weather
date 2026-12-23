@@ -344,3 +344,8 @@
 .settings__options { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
 .settings__option { min-width: 0; overflow-wrap: anywhere; }
 .picker { min-width: 0; }
+
+/* notificarile push pe acest browser */
+.settings__push { display: grid; gap: 8px; justify-items: start; }
+.settings__push-state { margin: 0; font-size: 15px; font-weight: 600; }
+.settings__push-state[data-on='true']::before { content: '● '; color: #3fbf8f; }

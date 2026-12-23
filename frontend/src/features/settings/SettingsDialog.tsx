@@ -8,6 +8,7 @@ import AvatarPicker from '../profile/AvatarPicker';
 import { useTheme, type Theme } from '../../theme/ThemeContext';
 import DeleteAccount from './DeleteAccount';
 import { NameField, ReminderToggle } from './ProfileFields';
+import PushSetting from './PushSetting';
 import './settings.css';
 
 // limbile se scriu in limba lor, ca sa le gaseasca oricine
@@ -149,6 +150,7 @@ export default function SettingsDialog({ open, onClose, profile, avatar, onAvata
         {profile && (
           <section className="settings__section" aria-labelledby="settings-notifications">
             <h3 className="settings__label" id="settings-notifications">{t('settings.notifications')}</h3>
+            <PushSetting />
             <ReminderToggle on={profile.dailyReminder} onSave={onUpdate} />
           </section>
         )}
