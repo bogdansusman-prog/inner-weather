@@ -1,33 +1,42 @@
 import { useEffect, useRef, useState } from 'react';
+import { toProfile, updateMe, type Profile, type ProfilePatch } from '../../api/auth';
 import { useLanguage } from '../../i18n/LanguageContext';
 import Avatar from '../profile/Avatar';
-import { avatarFromText, avatarToText, readSavedAvatars, writeSavedAvatars, type Avatar as AvatarValue } from '../profile/avatars';
+import { avatarFromText, avatarToText, type Avatar as AvatarValue } from '../profile/avatars';
 import SettingsDialog from '../settings/SettingsDialog';
 import TalkDialog from '../talk/TalkDialog';
 import './topbar.css';
 
 type Props = {
-  name: string | null;    // null cat timp nu stim inca cine e logat
-  email: string | null;
+  profile: Profile | null; // null cat timp nu stim inca cine e logat
+  onProfileChange: (profile: Profile) => void;
   onLogout: () => void;
 };
 
-export default function TopBar({ name, email, onLogout }: Props) {
+export default function TopBar({ profile, onProfileChange, onLogout }: Props) {
   const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
-  // avatarele salvate in browser, pe email (pana le tine backend-ul in profil)
-  const [savedAvatars, setSavedAvatars] = useState(readSavedAvatars);
-  const avatar = email ? avatarFromText(savedAvatars[email]) : null;
+  const name = profile?.name ?? null;
+  // avatarul vine din profil, de pe server: acelasi pe orice dispozitiv
+  const avatar = avatarFromText(profile?.avatar);
 
-  function changeAvatar(next: AvatarValue | null) {
-    if (!email) return;
-    const all = { ...savedAvatars };
-    if (next) all[email] = avatarToText(next);
-    else delete all[email];
-    setSavedAvatars(all);
-    writeSavedAvatars(all);
+  // salveaza pe server; aruncam eroarea mai departe, ca setarile sa poata spune ce n-a mers
+  async function updateProfile(patch: ProfilePatch) {
+    onProfileChange(toProfile(await updateMe(patch)));
+  }
+
+  // avatarul se schimba pe loc; daca serverul nu-l salveaza, revine cel vechi
+  async function changeAvatar(next: AvatarValue | null) {
+    if (!profile) return;
+    const text = next ? avatarToText(next) : null;
+    onProfileChange({ ...profile, avatar: text });
+    try {
+      await updateProfile({ avatar: text ?? '' });
+    } catch {
+      onProfileChange(profile);
+    }
   }
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -109,10 +118,10 @@ export default function TopBar({ name, email, onLogout }: Props) {
       <SettingsDialog
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
-        name={name}
-        email={email}
+        profile={profile}
         avatar={avatar}
         onAvatarChange={changeAvatar}
+        onUpdate={updateProfile}
         onAccountDeleted={onLogout}
       />
     </header>

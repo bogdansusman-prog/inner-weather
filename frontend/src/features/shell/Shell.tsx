@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getMe, type Me } from '../../api/auth';
+import { getMe, toProfile, updateMe, type Me, type Profile } from '../../api/auth';
 import { getCheckIns, startOfToday, type CheckIn, type Weather } from '../../api/checkins';
 import { ApiError } from '../../api/client';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -11,6 +11,7 @@ import ThankYou from '../checkin/ThankYou';
 import HistoryPage from '../history/HistoryPage';
 import HomePage from '../home/HomePage';
 import JournalPage from '../journal/JournalPage';
+import { readSavedAvatars } from '../profile/avatars';
 import ClientsPage from '../therapist/ClientsPage';
 import Comet from './Comet';
 import SkyScene from './SkyScene';
@@ -53,13 +54,25 @@ function msUntilMidnight() {
   return midnight.getTime() - now.getTime();
 }
 
+// Avatarul se tinea inainte doar in browser. Daca serverul nu are inca unul,
+// il urcam pe cel vechi, ca sa nu-l piarda nimeni.
+async function withSavedAvatar(me: Me): Promise<Me> {
+  const local = me.avatar ? null : readSavedAvatars()[me.email];
+  if (!local) return me;
+  try {
+    return await updateMe({ avatar: local });
+  } catch {
+    return me;
+  }
+}
+
 type Props = {
   onLogout: () => void;
 };
 
 export default function Shell({ onLogout }: Props) {
-  const [name, setName] = useState<string | null>(null);
-  const [email, setEmail] = useState<string | null>(null);
+  // numele, emailul, avatarul si reamintirea; null cat timp intrebam serverul
+  const [profile, setProfile] = useState<Profile | null>(null);
   // undefined = inca intrebam serverul, null = nu e terapeut
   const [therapist, setTherapist] = useState<Therapist | null | undefined>(undefined);
   // check-in-ul zilnic: undefined = inca intrebam serverul, null = nu s-a facut azi
@@ -67,12 +80,12 @@ export default function Shell({ onLogout }: Props) {
   // creste la fiecare miez de noapte, ca sa intrebam din nou serverul
   const [day, setDay] = useState(0);
 
-  // numele pentru avatar si meniu, si daca e terapeut; daca token-ul a expirat, iesim din cont
+  // profilul pentru avatar si meniu, si daca e terapeut; daca token-ul a expirat, iesim din cont
   useEffect(() => {
     getMe()
+      .then(withSavedAvatar)
       .then((me) => {
-        setName(me.name);
-        setEmail(me.email);
+        setProfile(toProfile(me));
         setTherapist(me.role === 'THERAPIST' ? { status: me.therapistStatus, inviteCode: me.inviteCode } : null);
       })
       .catch((err) => {
@@ -110,15 +123,15 @@ export default function Shell({ onLogout }: Props) {
     return (
       <div className="shell" data-page="home">
         <div className="shell__sky" aria-hidden="true" />
-        <TopBar name={name} email={email} onLogout={onLogout} />
+        <TopBar profile={profile} onProfileChange={setProfile} onLogout={onLogout} />
       </div>
     );
   }
 
   return (
     <ShellPages
-      name={name}
-      email={email}
+      profile={profile}
+      onProfileChange={setProfile}
       therapist={therapist}
       today={today}
       onCheckedIn={setToday}
@@ -128,8 +141,8 @@ export default function Shell({ onLogout }: Props) {
 }
 
 type PagesProps = {
-  name: string | null;
-  email: string | null;
+  profile: Profile | null;
+  onProfileChange: (profile: Profile) => void;
   therapist: Therapist | null;
   today: CheckIn | null;
   onCheckedIn: (checkIn: CheckIn) => void;
@@ -137,7 +150,7 @@ type PagesProps = {
 };
 
 // Paginile propriu-zise. Pornim pe Check-in doar daca nu s-a facut azi.
-function ShellPages({ name, email, therapist, today, onCheckedIn, onLogout }: PagesProps) {
+function ShellPages({ profile, onProfileChange, therapist, today, onCheckedIn, onLogout }: PagesProps) {
   const { t } = useLanguage();
   const pages = therapist ? THERAPIST_PAGES : PAGES;
   const { index, goTo, handlers } = usePageNav(pages.length, today ? HOME : CHECKIN);
@@ -171,7 +184,7 @@ function ShellPages({ name, email, therapist, today, onCheckedIn, onLogout }: Pa
       </div>
       <Comet page={index} />
 
-      <TopBar name={name} email={email} onLogout={onLogout} />
+      <TopBar profile={profile} onProfileChange={onProfileChange} onLogout={onLogout} />
 
       <ul className="shell__chapters">
         {pages.map((page, i) => (
@@ -201,7 +214,7 @@ function ShellPages({ name, email, therapist, today, onCheckedIn, onLogout }: Pa
               <CheckInPage key={today?.id ?? 'open'} today={today} onSaved={handleSaved} />
             ) : page.id === 'home' ? (
               // key: dupa check-in-ul zilnic, Home se reincarca cu el
-              <HomePage key={today?.id ?? 'open'} name={name} onAdded={handleAdded} />
+              <HomePage key={today?.id ?? 'open'} name={profile?.name ?? null} onAdded={handleAdded} />
             ) : page.id === 'history' ? (
               // active: cand ajungi pe pagina, reincarcam datele (poate ai adaugat check-in-uri)
               <HistoryPage active={i === HISTORY && index === HISTORY} />

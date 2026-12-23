@@ -45,11 +45,35 @@ export type Me = {
   role: 'USER' | 'CLIENT' | 'THERAPIST' | 'ADMIN';
   therapistStatus: 'PENDING' | 'APPROVED' | 'REJECTED' | null;
   inviteCode: string | null;
+  avatar: string | null; // "icon:culoare", ex. "sun:violet"; null = initiala
+  dailyReminder: boolean; // reamintirea de la 20:00
+};
+
+// ce tine minte aplicatia despre contul logat (numele, avatarul, reamintirea)
+export type Profile = Pick<Me, 'name' | 'email' | 'avatar' | 'dailyReminder'>;
+
+export function toProfile(me: Me): Profile {
+  return { name: me.name, email: me.email, avatar: me.avatar, dailyReminder: me.dailyReminder };
+}
+
+// ce se poate schimba din setari; ce lipseste ramane neschimbat
+export type ProfilePatch = {
+  displayName?: string;
+  avatar?: string; // "" = inapoi la initiala
+  dailyReminder?: boolean;
 };
 
 // Cine sunt eu, dupa token
 export function getMe() {
   return apiFetch<Me>('/me');
+}
+
+// Salveaza profilul pe server si intoarce contul actualizat
+export function updateMe(patch: ProfilePatch) {
+  return apiFetch<Me>('/me', {
+    method: 'PATCH',
+    body: JSON.stringify(patch),
+  });
 }
 
 // Iesire din cont: anuleaza refresh token-ul pe server, apoi sterge totul din browser
