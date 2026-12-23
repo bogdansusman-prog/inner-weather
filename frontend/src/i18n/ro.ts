@@ -295,4 +295,12 @@ export const ro: Record<TextKey, string> = {
   'settings.notifications': 'Notificări',
   'settings.reminder': 'Reamintire zilnică',
   'settings.reminderHint': 'O amintire blândă la ora 20:00, doar în zilele în care nu ai făcut încă check-in.',
+  'settings.pushTurnOn': 'Pornește notificările pe acest dispozitiv',
+  'settings.pushTurningOn': 'Se pornesc…',
+  'settings.pushHint': 'Pentru reamintirea zilnică și, pentru terapeuți, alertele de la clienți. Browserul îți va cere permisiunea.',
+  'settings.pushOn': 'Notificările sunt pornite pe acest dispozitiv',
+  'settings.pushTurnOff': 'Oprește',
+  'settings.pushDenied': 'Notificările sunt blocate pentru acest site. Ca să le permiți, apasă pe lacătul de lângă adresă și pornește Notificările.',
+  'settings.pushUnsupported': 'Acest browser nu poate afișa notificări de la Inner Weather.',
+  'settings.pushError': 'Nu am putut porni notificările. Încearcă din nou.',
 };

@@ -1,3 +1,4 @@
+import { disablePush } from '../push/notifications';
 import { apiFetch, getRefreshToken, setRefreshToken, setToken } from './client';
 
 // backend-ul trimite doua token-uri: unul pentru cereri, unul pentru logout / reinnoire
@@ -78,6 +79,8 @@ export function updateMe(patch: ProfilePatch) {
 
 // Iesire din cont: anuleaza refresh token-ul pe server, apoi sterge totul din browser
 export async function logout() {
+  // urmatorul om care intra pe acest browser nu trebuie sa primeasca notificarile tale
+  await disablePush();
   const refreshToken = getRefreshToken();
   try {
     if (refreshToken) {

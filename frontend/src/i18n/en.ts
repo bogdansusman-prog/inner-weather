@@ -293,6 +293,14 @@ export const en = {
   'settings.notifications': 'Notifications',
   'settings.reminder': 'Daily check-in reminder',
   'settings.reminderHint': "A gentle nudge at 8 pm, only on days you haven't checked in yet.",
+  'settings.pushTurnOn': 'Turn on notifications on this device',
+  'settings.pushTurningOn': 'Turning on…',
+  'settings.pushHint': 'For your daily reminder and, for therapists, alerts from clients. Your browser will ask for permission.',
+  'settings.pushOn': 'Notifications are on for this device',
+  'settings.pushTurnOff': 'Turn off',
+  'settings.pushDenied': 'Notifications are blocked for this site. To allow them, click the lock icon next to the address and turn on Notifications.',
+  'settings.pushUnsupported': "This browser can't show notifications from Inner Weather.",
+  'settings.pushError': "We couldn't turn on notifications. Please try again.",
 } as const;
 
 // toate cheile posibile: 'nav.checkin' | 'nav.home' | ...
