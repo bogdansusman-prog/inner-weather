@@ -15,7 +15,7 @@ export type LinkRequest = {
   id: string;
   therapistId: string;
   clientId: string;
-  status: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+  status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'ENDED'; // ENDED = acceptata, apoi incheiata
   createdAt: string; // ISO
   updatedAt: string;
 };
@@ -48,4 +48,28 @@ export function getLinkRequests() {
 // terapeutul accepta sau respinge o cerere
 export function answerLinkRequest(id: string, status: 'ACCEPTED' | 'REJECTED') {
   return apiFetch<LinkRequest>(`/links/${id}/status?status=${status}`, { method: 'PATCH' });
+}
+
+// o alerta pentru terapeut: clientul a cerut sa vorbeasca sau a raspuns peste 0 la PHQ-9 intrebarea 9.
+// Alerta nu contine raspunsurile, doar tipul.
+export type Alert = {
+  id: string;
+  clientId: string;
+  clientName: string | null;
+  type: 'SELF_HARM' | 'TALK_REQUEST';
+  createdAt: string; // ISO
+  seenAt: string | null; // null = nevazuta
+};
+
+// alertele terapeutului, cele mai noi primele; unseen = doar cele nevazute
+export function getAlerts(unseen: boolean) {
+  return apiFetch<Alert[]>(`/therapist/alerts?unseen=${unseen}`);
+}
+
+// marcheaza alerta ca vazuta (sau din nou nevazuta)
+export function markAlertSeen(id: string, seen = true) {
+  return apiFetch<void>(`/therapist/alerts/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ seen }),
+  });
 }

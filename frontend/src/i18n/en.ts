@@ -271,6 +271,21 @@ export const en = {
   'clients.noQuestionnaires': 'No questionnaires yet.',
   'clients.flag': 'Question 9',
   'clients.privacy': 'Journal entries stay private and are never shared with you.',
+  'clients.alerts': 'Needs your attention',
+  'clients.alertSelfHarm': '{name} may need support (PHQ-9, question 9)',
+  'clients.alertTalk': '{name} would like to talk',
+  'clients.aClient': 'A client',
+  'clients.openClient': 'Open',
+  'clients.seen': 'Mark as seen',
+  'talk.therapist': 'Let my therapist know',
+  'talk.someoneElse': 'Write to someone',
+  'talk.sending': 'Letting your therapist know…',
+  'talk.toldTitle': 'Your therapist knows',
+  'talk.toldHint': "They'll get in touch as soon as they can. If you need someone right now, you can still call a helpline or write to someone you trust.",
+  'talk.noTherapistTitle': "You're not connected to a therapist",
+  'talk.noTherapistHint': 'You can talk to someone right now on one of these free lines, or write to someone you trust.',
+  'talk.toldErrorTitle': "We couldn't reach your therapist",
+  'talk.toldErrorHint': 'Something went wrong on our side. If you need someone right now, please call a helpline.',
 } as const;
 
 // toate cheile posibile: 'nav.checkin' | 'nav.home' | ...

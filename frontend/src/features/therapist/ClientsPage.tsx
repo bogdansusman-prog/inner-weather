@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react';
 import type { Me } from '../../api/auth';
 import {
   answerLinkRequest,
+  getAlerts,
   getClients,
   getLinkRequests,
+  markAlertSeen,
+  type Alert,
   type ClientSummary,
   type LinkRequest,
 } from '../../api/therapist';
@@ -17,10 +20,10 @@ type Props = {
   inviteCode: string | null;
 };
 
-// ce a raspuns serverul: clientii si cererile care asteapta raspuns
-type Data = { clients: ClientSummary[]; requests: LinkRequest[] };
+// ce a raspuns serverul: clientii, cererile care asteapta raspuns si alertele nevazute
+type Data = { clients: ClientSummary[]; requests: LinkRequest[]; alerts: Alert[] };
 
-// Pagina terapeutului: codul de invitatie, cererile noi si lista clientilor.
+// Pagina terapeutului: alertele, codul de invitatie, cererile noi si lista clientilor.
 export default function ClientsPage({ active, status, inviteCode }: Props) {
   const { t, lang } = useLanguage();
   const locale = lang === 'ro' ? 'ro-RO' : 'en-GB';
@@ -38,10 +41,10 @@ export default function ClientsPage({ active, status, inviteCode }: Props) {
   useEffect(() => {
     if (!active || !approved) return;
     let cancelled = false;
-    Promise.all([getClients(), getLinkRequests()])
-      .then(([clients, links]) => {
+    Promise.all([getClients(), getLinkRequests(), getAlerts(true)])
+      .then(([clients, links, alerts]) => {
         if (cancelled) return;
-        setData({ clients, requests: links.filter((l) => l.status === 'PENDING') });
+        setData({ clients, requests: links.filter((l) => l.status === 'PENDING'), alerts });
         setLoadError(false);
       })
       .catch(() => {
@@ -62,6 +65,25 @@ export default function ClientsPage({ active, status, inviteCode }: Props) {
       setAnswerError(true);
     }
     setAnswering(null);
+  }
+
+  // alerta a fost vazuta: dispare din lista
+  async function seen(id: string) {
+    setAnswering(id);
+    setAnswerError(false);
+    try {
+      await markAlertSeen(id);
+      setReload((r) => r + 1);
+    } catch {
+      setAnswerError(true);
+    }
+    setAnswering(null);
+  }
+
+  // din alerta direct in fisa clientului
+  function openClient(alert: Alert) {
+    const known = data?.clients.find((c) => c.id === alert.clientId);
+    setSelected(known ?? { id: alert.clientId, name: alert.clientName ?? '', email: '' });
   }
 
   async function copyCode() {
@@ -98,6 +120,51 @@ export default function ClientsPage({ active, status, inviteCode }: Props) {
 
       {approved && (
         <>
+          {/* alertele nevazute: primul lucru de pe pagina */}
+          {data && data.alerts.length > 0 && (
+            <section className="clients__card clients__alerts" aria-labelledby="clients-alerts">
+              <p className="clients__label" id="clients-alerts">
+                {t('clients.alerts')}
+                <span className="clients__badge">{data.alerts.length}</span>
+              </p>
+              <ul className="clients__requests">
+                {data.alerts.map((a) => (
+                  <li key={a.id} className="clients__request clients__alert-row" data-type={a.type}>
+                    <span>
+                      <span className="clients__strong">
+                        {t(a.type === 'SELF_HARM' ? 'clients.alertSelfHarm' : 'clients.alertTalk').replace(
+                          '{name}',
+                          a.clientName ?? t('clients.aClient'),
+                        )}
+                      </span>
+                      <span className="clients__muted clients__when">
+                        {new Date(a.createdAt).toLocaleString(locale, {
+                          day: 'numeric',
+                          month: 'long',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                    </span>
+                    <span className="clients__request-actions">
+                      <button type="button" className="clients__button clients__button--main" onClick={() => openClient(a)}>
+                        {t('clients.openClient')}
+                      </button>
+                      <button
+                        type="button"
+                        className="clients__link"
+                        disabled={answering !== null}
+                        onClick={() => seen(a.id)}
+                      >
+                        {t('clients.seen')}
+                      </button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {/* codul pe care il dai clientilor */}
           {inviteCode && (
             <section className="clients__card clients__invite" aria-labelledby="clients-code">
@@ -113,6 +180,9 @@ export default function ClientsPage({ active, status, inviteCode }: Props) {
           )}
 
           {loadError && <p className="clients__error" role="alert">{t('clients.loadError')}</p>}
+          {answerError && data?.requests.length === 0 && (
+            <p className="clients__error" role="alert">{t('clients.answerError')}</p>
+          )}
 
           {/* cererile noi */}
           {data && data.requests.length > 0 && (
