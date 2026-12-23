@@ -16,8 +16,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body: notification.body || '',
-      icon: '/favicon.svg',
-      badge: '/favicon.svg',
+      icon: '/icon-192.png', // PNG: unele browsere nu arata SVG in notificari
+      badge: '/icon-192.png',
       tag: data.alertId || data.type || 'inner-weather', // aceeasi alerta nu apare de doua ori
       data,
     }),
