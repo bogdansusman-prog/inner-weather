@@ -1,15 +1,17 @@
 import { useState, type FormEvent } from 'react';
 import { register, type AccountType } from '../../api/auth';
 import { ApiError } from '../../api/client';
+import { useLanguage } from '../../i18n/LanguageContext';
+import type { TextKey } from '../../i18n/en';
 import type { Role } from './types';
 import './login-card.css';
 
 type Step = 'role' | 'details' | 'done';
 
-const ROLES: { id: Role; title: string; text: string }[] = [
-  { id: 'user', title: 'Just curious', text: 'Track your mood on your own.' },
-  { id: 'client', title: 'I see a therapist', text: 'Connect your account to your therapist.' },
-  { id: 'therapist', title: "I'm a therapist", text: 'Follow your clients. Needs proof of license.' },
+const ROLES: { id: Role; title: TextKey; text: TextKey }[] = [
+  { id: 'user', title: 'auth.roleUser', text: 'auth.roleUserHint' },
+  { id: 'client', title: 'auth.roleClient', text: 'auth.roleClientHint' },
+  { id: 'therapist', title: 'auth.roleTherapist', text: 'auth.roleTherapistHint' },
 ];
 
 // rolul ales in interfata -> ce asteapta backend-ul
@@ -25,6 +27,7 @@ type Props = {
 };
 
 export default function RegisterCard({ onBack, onRegistered }: Props) {
+  const { t } = useLanguage();
   // toate state-urile stau sus, inainte de orice "if ... return"
   const [step, setStep] = useState<Step>('role');
   const [role, setRole] = useState<Role | null>(null);
@@ -43,7 +46,7 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
 
     // verificam in browser, inainte sa trimitem ceva la server
     if (password !== confirmPassword) {
-      setError("Passwords don't match.");
+      setError(t('auth.passwordsDiffer'));
       return;
     }
 
@@ -64,13 +67,13 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
       else onRegistered();
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        setError('An account with this email already exists.');
+        setError(t('auth.emailTaken'));
       } else if (err instanceof ApiError && err.status === 400) {
-        setError(role === 'client' ? "We couldn't find that therapist code." : 'Please check your details.');
+        setError(role === 'client' ? t('auth.badCode') : t('auth.checkDetails'));
       } else if (err instanceof ApiError && (err.status === 0 || err.status >= 500)) {
-        setError("The server isn't responding. Is the backend running?");
+        setError(t('auth.offline'));
       } else {
-        setError('Something went wrong. Please try again.');
+        setError(t('auth.genericError'));
       }
     } finally {
       setLoading(false);
@@ -80,8 +83,8 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
   if (step === 'role') {
     return (
       <div className="login-card">
-        <h2 className="login-card__title">Create your account</h2>
-        <p className="login-card__subtitle">How will you use Inner Weather?</p>
+        <h2 className="login-card__title">{t('auth.createTitle')}</h2>
+        <p className="login-card__subtitle">{t('auth.createHint')}</p>
 
         {ROLES.map((r) => (
           <button
@@ -91,18 +94,18 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
             data-selected={role === r.id}
             onClick={() => setRole(r.id)}
           >
-            <strong>{r.title}</strong>
-            <span>{r.text}</span>
+            <strong>{t(r.title)}</strong>
+            <span>{t(r.text)}</span>
           </button>
         ))}
 
         <button type="button" className="login-card__submit" disabled={!role} onClick={() => setStep('details')}>
-          Continue
+          {t('auth.continue')}
         </button>
 
         <p className="login-card__footer">
-          Already have an account?{' '}
-          <button type="button" className="login-card__link" onClick={onBack}>Log in</button>
+          {t('auth.haveAccount')}{' '}
+          <button type="button" className="login-card__link" onClick={onBack}>{t('auth.login')}</button>
         </p>
       </div>
     );
@@ -111,14 +114,13 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
   if (step === 'done') {
     return (
       <div className="login-card">
-        <h2 className="login-card__title">Thanks, {name}!</h2>
-        <p className="login-card__subtitle">We're checking your license.</p>
+        <h2 className="login-card__title">{t('auth.thanks').replace('{name}', name)}</h2>
+        <p className="login-card__subtitle">{t('auth.checkingLicense')}</p>
         <p className="login-card__info">
-          Once it's approved, you'll get a code to share with your clients.
-          You can explore the app in the meantime.
+          {t('auth.checkingLicenseInfo')}
         </p>
         <button type="button" className="login-card__submit" onClick={onRegistered}>
-          Continue
+          {t('auth.continue')}
         </button>
       </div>
     );
@@ -127,11 +129,11 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
   // pasul 'details'
   return (
     <form className="login-card" onSubmit={handleSubmit}>
-      <h2 className="login-card__title">Your details</h2>
-      <p className="login-card__subtitle">Almost there.</p>
+      <h2 className="login-card__title">{t('auth.detailsTitle')}</h2>
+      <p className="login-card__subtitle">{t('auth.detailsHint')}</p>
 
       <label className="login-card__field">
-        <span>Name</span>
+        <span>{t('auth.name')}</span>
         <input
           name="name"
           autoComplete="name"
@@ -143,7 +145,7 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
       </label>
 
       <label className="login-card__field">
-        <span>Email</span>
+        <span>{t('auth.email')}</span>
         <input
           type="email"
           name="email"
@@ -156,12 +158,12 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
       </label>
 
       <label className="login-card__field">
-        <span>Password</span>
+        <span>{t('auth.password')}</span>
         <input
           type="password"
           name="password"
           autoComplete="new-password"
-          placeholder="At least 8 characters"
+          placeholder={t('auth.passwordHint')}
           required
           minLength={8}
           value={password}
@@ -170,12 +172,12 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
       </label>
 
       <label className="login-card__field">
-        <span>Confirm password</span>
+        <span>{t('auth.confirmPassword')}</span>
         <input
           type="password"
           name="confirmPassword"
           autoComplete="new-password"
-          placeholder="Type it again"
+          placeholder={t('auth.confirmHint')}
           required
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
@@ -184,10 +186,10 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
 
       {role === 'client' && (
         <label className="login-card__field">
-          <span>Therapist code</span>
+          <span>{t('auth.therapistCode')}</span>
           <input
             name="therapistCode"
-            placeholder="e.g. K7M2QX"
+            placeholder={t('auth.therapistCodeHint')}
             required
             maxLength={6}
             autoCapitalize="characters"
@@ -199,7 +201,7 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
 
       {role === 'therapist' && (
         <label className="login-card__field">
-          <span>License number</span>
+          <span>{t('auth.license')}</span>
           <input
             name="licenseNumber"
             required
@@ -213,12 +215,12 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
       {error && <p className="login-card__error" role="alert">{error}</p>}
 
       <button type="submit" className="login-card__submit" disabled={loading}>
-        {loading ? 'Creating account…' : 'Create account'}
+        {loading ? t('auth.creating') : t('auth.create')}
       </button>
 
       <p className="login-card__footer">
         <button type="button" className="login-card__link" onClick={() => { setError(null); setStep('role'); }}>
-          ← Back
+          ← {t('auth.back')}
         </button>
       </p>
     </form>

@@ -4,11 +4,16 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ro.innerweather.common.ApiException;
+import ro.innerweather.user.User;
+import ro.innerweather.user.UserRepository;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 // legaturile client - terapeut. Regula: un client are cel mult un terapeut activ (legatura ACCEPTED).
 @Service
@@ -17,6 +22,7 @@ public class TherapistClientLinkService {
 
     private final TherapistClientLinkRepository links;
     private final TherapistProfileRepository therapists;
+    private final UserRepository users;
 
     // terapeutul activ al clientului (singura sursa de adevar pentru "cine e terapeutul meu")
     @Transactional(readOnly = true)
@@ -57,12 +63,20 @@ public class TherapistClientLinkService {
         return TherapistClientLinkResponse.from(links.save(link));
     }
 
-    // terapeutul vede cererile primite
+    // terapeutul vede cererile primite, cu numele si emailul clientului (ca sa stie cine i-a scris)
     @Transactional(readOnly = true)
     public List<TherapistClientLinkResponse> getLinksForTherapist(UUID therapistId) {
-        return links.findByTherapistId(therapistId)
+        List<TherapistClientLink> found = links.findByTherapistId(therapistId);
+        Map<UUID, User> clients = users.findAllById(found.stream().map(TherapistClientLink::getClientId).distinct().toList())
                 .stream()
-                .map(TherapistClientLinkResponse::from)
+                .collect(Collectors.toMap(User::getId, Function.identity()));
+        return found.stream()
+                .map(link -> {
+                    User client = clients.get(link.getClientId());
+                    return client == null
+                            ? TherapistClientLinkResponse.from(link)
+                            : TherapistClientLinkResponse.from(link, client.getDisplayName(), client.getEmail());
+                })
                 .toList();
     }
 

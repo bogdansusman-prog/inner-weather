@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLanguage, type Lang } from '../../i18n/LanguageContext';
 import RegisterCard from '../auth/RegisterCard';
 import Stars from '../../sky/Stars';
 import Clouds from '../../sky/Clouds';
@@ -58,6 +59,7 @@ type Props = {
 };
 
 export default function Intro({ onLoggedIn }: Props) {
+  const { t, lang, setLang } = useLanguage();
   const [phase, setPhase] = useState<Phase>(startPhase);
 
   // true in cele 0.6s dintre click pe Begin si inceputul furtunii
@@ -162,13 +164,13 @@ export default function Intro({ onLoggedIn }: Props) {
           {inWorld && (
             <div className="intro__brand">
               <h1>Inner Weather</h1>
-              <p>Your mood isn't good or bad. It's weather.</p>
+              <p>{t('intro.tagline')}</p>
             </div>
           )}
 
           {phase === 'waiting' && (
             <button className="intro__begin" onClick={() => setLeaving(true)} disabled={leaving} autoFocus>
-              Begin
+              {t('intro.begin')}
             </button>
           )}
         </section>
@@ -208,12 +210,12 @@ export default function Intro({ onLoggedIn }: Props) {
         <div className="intro__map" aria-hidden="true">
           <span className="intro__axis intro__axis--x" />
           <span className="intro__axis intro__axis--y" />
-          <span className="intro__axis-label intro__axis-label--energy">Energy</span>
-          <span className="intro__axis-label intro__axis-label--pleasant">Pleasant</span>
-          <span className="intro__word intro__word--stormy">Stormy</span>
-          <span className="intro__word intro__word--foggy">Foggy</span>
-          <span className="intro__word intro__word--calm">Calm</span>
-          <span className="intro__word intro__word--sunny">Sunny</span>
+          <span className="intro__axis-label intro__axis-label--energy">{t('intro.energy')}</span>
+          <span className="intro__axis-label intro__axis-label--pleasant">{t('intro.pleasant')}</span>
+          <span className="intro__word intro__word--stormy">{t('weather.stormy')}</span>
+          <span className="intro__word intro__word--foggy">{t('weather.foggy')}</span>
+          <span className="intro__word intro__word--calm">{t('weather.calm')}</span>
+          <span className="intro__word intro__word--sunny">{t('weather.sunny')}</span>
         </div>
       )}
 
@@ -234,7 +236,7 @@ export default function Intro({ onLoggedIn }: Props) {
       {/* Actul 4: cardul de login creste din punct */}
       {showAuth && (
         <div className="intro__login">
-          <p className="intro__slogan">Every storm passes.</p>
+          <p className="intro__slogan">{t('intro.slogan')}</p>
           {authView === 'login'
             ? <LoginCard onCreateAccount={() => setAuthView('register')} onLoggedIn={handleLoggedIn} />
             : <RegisterCard onBack={() => setAuthView('login')} onRegistered={handleLoggedIn} />}
@@ -243,10 +245,18 @@ export default function Intro({ onLoggedIn }: Props) {
 
       {!showAuth && (
         <button className="intro__skip" onClick={() => setPhase('login')}>
-          Skip
+          {t('intro.skip')}
         </button>
       )}
 
+      {/* limba se poate alege inca de la inceput, inainte de cont */}
+      <div className="intro__lang" role="group" aria-label={t('settings.language')}>
+        {(['en', 'ro'] as Lang[]).map((l) => (
+          <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
+            {l.toUpperCase()}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

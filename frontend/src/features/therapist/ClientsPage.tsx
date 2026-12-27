@@ -192,7 +192,14 @@ export default function ClientsPage({ active, status, inviteCode }: Props) {
                 {data.requests.map((r) => (
                   <li key={r.id} className="clients__request">
                     <span>
-                      {t('clients.requestText')}
+                      {r.clientName ? (
+                        <>
+                          <strong>{r.clientName}</strong> {t('clients.requestFrom')}
+                          {r.clientEmail && <span className="clients__muted"> ({r.clientEmail})</span>}
+                        </>
+                      ) : (
+                        t('clients.requestText')
+                      )}
                       <span className="clients__muted">
                         {' · '}
                         {new Date(r.createdAt).toLocaleDateString(locale, { day: 'numeric', month: 'long' })}

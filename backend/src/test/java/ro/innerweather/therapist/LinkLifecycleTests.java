@@ -117,4 +117,20 @@ class LinkLifecycleTests extends IntegrationTest {
                         .header(HttpHeaders.AUTHORIZATION, bearer(other[0])))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void requestsShowWhoTheClientIs() throws Exception {
+        String[] therapist = approvedTherapist();
+        String[] other = approvedTherapist();
+        String clientToken = client(therapist[1]);
+
+        mvc.perform(post("/api/links").param("inviteCode", other[1])
+                        .header(HttpHeaders.AUTHORIZATION, bearer(clientToken)))
+                .andExpect(status().isCreated());
+
+        mvc.perform(get("/api/links/requests").header(HttpHeaders.AUTHORIZATION, bearer(other[0])))
+                .andExpect(jsonPath("$[0].status").value("PENDING"))
+                .andExpect(jsonPath("$[0].clientName").isNotEmpty())
+                .andExpect(jsonPath("$[0].clientEmail").isNotEmpty());
+    }
 }

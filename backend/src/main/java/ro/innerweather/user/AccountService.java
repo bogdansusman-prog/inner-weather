@@ -59,7 +59,8 @@ public class AccountService {
             user.setDisplayName(name);
         }
         if (request.avatar() != null) {
-            user.setAvatar(request.avatar());
+            // textul gol sterge avatarul: in aplicatie apare din nou initiala
+            user.setAvatar(request.avatar().isEmpty() ? null : request.avatar());
         }
         if (request.dailyReminder() != null) {
             user.setDailyReminder(request.dailyReminder());

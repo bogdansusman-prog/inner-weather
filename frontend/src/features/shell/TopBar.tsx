@@ -3,6 +3,7 @@ import { toProfile, updateMe, type Profile, type ProfilePatch } from '../../api/
 import { useLanguage } from '../../i18n/LanguageContext';
 import Avatar from '../profile/Avatar';
 import { avatarFromText, avatarToText, type Avatar as AvatarValue } from '../profile/avatars';
+import AboutDialog from '../about/AboutDialog';
 import SettingsDialog from '../settings/SettingsDialog';
 import TalkDialog from '../talk/TalkDialog';
 import './topbar.css';
@@ -18,6 +19,7 @@ export default function TopBar({ profile, onProfileChange, onLogout }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const name = profile?.name ?? null;
   // avatarul vine din profil, de pe server: acelasi pe orice dispozitiv
   const avatar = avatarFromText(profile?.avatar);
@@ -99,7 +101,15 @@ export default function TopBar({ profile, onProfileChange, onLogout }: Props) {
             >
               {t('menu.settings')}
             </button>
-            <button type="button" className="topbar__item" role="menuitem">
+            <button
+              type="button"
+              className="topbar__item"
+              role="menuitem"
+              onClick={() => {
+                setMenuOpen(false);
+                setAboutOpen(true);
+              }}
+            >
               {t('menu.about')}
             </button>
             <button
@@ -115,6 +125,7 @@ export default function TopBar({ profile, onProfileChange, onLogout }: Props) {
       </div>
 
       <TalkDialog open={talkOpen} onClose={() => setTalkOpen(false)} />
+      <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
       <SettingsDialog
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}

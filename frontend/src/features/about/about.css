@@ -1,0 +1,25 @@
+/* fereastra "About us" refoloseste cardul din talk.css; aici doar ce e in plus */
+.about__icon { display: block; justify-self: center; margin-bottom: -6px; }
+.about .talk__title { text-align: center; }
+.about .talk__hint { text-align: center; }
+.about__text { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.55; }
+.about__section {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line, rgba(127, 127, 160, 0.2));
+}
+.about__label {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.about__team { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.about__team li { display: grid; gap: 1px; }
+.about__team strong { font-size: 15px; }
+.about__team span { color: var(--ink-soft); font-size: 13px; }
+.about__small { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; }
+.about__small a { color: inherit; white-space: nowrap; }

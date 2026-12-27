@@ -853,3 +853,32 @@
   .intro[data-phase='storm'] .intro__world { translate: 0 0; }
   .intro[data-phase='login'] .intro__drop { opacity: 0; }
 }
+
+/* EN / RO, sus in stanga, vizibil pe tot parcursul (si pe login) */
+.intro__lang {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  /* fundal inchis, ca sa se citeasca si pe cerul de zi */
+  background: rgba(24, 20, 70, 0.28);
+  backdrop-filter: blur(6px);
+}
+.intro__lang button {
+  padding: 5px 11px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: #fff;
+  font: 600 12px var(--font);
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  cursor: pointer;
+}
+.intro__lang button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.25); opacity: 1; }
+.intro__lang button:hover { opacity: 1; }
+.intro__lang button:focus-visible { outline: 2px solid #cfc8f5; outline-offset: 2px; }

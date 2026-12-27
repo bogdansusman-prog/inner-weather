@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { login } from '../../api/auth';
 import { ApiError } from '../../api/client';
+import { useLanguage } from '../../i18n/LanguageContext';
 import './login-card.css';
 
 type Props = {
@@ -9,6 +10,7 @@ type Props = {
 };
 
 export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
+  const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -26,11 +28,11 @@ export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
       onLoggedIn();
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
-        setError('Wrong email or password.');
+        setError(t('auth.wrongLogin'));
       } else if (err instanceof ApiError && (err.status === 0 || err.status >= 500)) {
-        setError("The server isn't responding. Is the backend running?");
+        setError(t('auth.offline'));
       } else {
-        setError('Something went wrong. Please try again.');
+        setError(t('auth.genericError'));
       }
     } finally {
       setLoading(false);
@@ -39,11 +41,11 @@ export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
 
   return (
     <form className="login-card" onSubmit={handleSubmit}>
-      <h2 className="login-card__title">Welcome...</h2>
-      <p className="login-card__subtitle">How is your weather today?</p>
+      <h2 className="login-card__title">{t('auth.welcome')}</h2>
+      <p className="login-card__subtitle">{t('auth.welcomeHint')}</p>
 
       <label className="login-card__field">
-        <span>Email</span>
+        <span>{t('auth.email')}</span>
         <input
           type="email"
           name="email"
@@ -56,7 +58,7 @@ export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
       </label>
 
       <div className="login-card__field">
-        <label htmlFor="password">Password</label>
+        <label htmlFor="password">{t('auth.password')}</label>
         <div className="login-card__password">
           <input
             id="password"
@@ -73,35 +75,35 @@ export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
             className="login-card__reveal"
             onClick={() => setShowPassword(!showPassword)}
             aria-pressed={showPassword}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
           >
-            {showPassword ? 'Hide' : 'Show'}
+            {showPassword ? t('auth.hide') : t('auth.show')}
           </button>
         </div>
       </div>
 
       <div className="login-card__forgot">
         <button type="button" className="login-card__link" onClick={() => setResetInfo(true)}>
-          Forgot password?
+          {t('auth.forgot')}
         </button>
       </div>
 
       {resetInfo && (
         <p className="login-card__info">
-          Password reset is coming soon. For now, ask us to reset it for you.
+          {t('auth.forgotInfo')}
         </p>
       )}
 
       {error && <p className="login-card__error" role="alert">{error}</p>}
 
       <button type="submit" className="login-card__submit" disabled={loading}>
-        {loading ? 'Logging in…' : 'Log in'}
+        {loading ? t('auth.loggingIn') : t('auth.login')}
       </button>
 
       <p className="login-card__footer">
-        New here?{' '}
+        {t('auth.newHere')}{' '}
         <button type="button" className="login-card__link" onClick={onCreateAccount}>
-          Create an account
+          {t('auth.createAccount')}
         </button>
       </p>
     </form>

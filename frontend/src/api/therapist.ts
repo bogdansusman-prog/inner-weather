@@ -18,6 +18,8 @@ export type LinkRequest = {
   status: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'ENDED'; // ENDED = acceptata, apoi incheiata
   createdAt: string; // ISO
   updatedAt: string;
+  clientName?: string | null; // trimise doar in lista terapeutului
+  clientEmail?: string | null;
 };
 
 // clientii terapeutului: cei inregistrati cu codul lui + cei cu cererea acceptata
