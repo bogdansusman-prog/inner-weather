@@ -109,8 +109,18 @@ export default function HomePage({ name, onAdded }: Props) {
               ))}
             </ul>
           </>
+        ) : checkIns ? (
+          <p className="home-page__muted">{t('home.empty')}</p>
         ) : (
-          <p className="home-page__muted">{checkIns ? t('home.empty') : ' '}</p>
+          // cat se incarca: loc rezervat, invizibil, cat un card cu check-in-uri,
+          // ca sa nu se mute cardurile de dedesubt cand vin datele (Lighthouse: layout shift)
+          <div className="home-page__placeholder" aria-hidden="true">
+            <p className="home-page__weather">&nbsp;</p>
+            <p className="home-page__muted">&nbsp;</p>
+            <ul className="home-page__times">
+              <li className="home-page__time">&nbsp;</li>
+            </ul>
+          </div>
         )}
 
         <button type="button" className="home-page__add" onClick={() => setDialogOpen(true)}>

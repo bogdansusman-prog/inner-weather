@@ -76,6 +76,7 @@
   padding: 0;
   list-style: none;
 }
+.home-page__placeholder { visibility: hidden; }
 .home-page__time {
   display: inline-flex;
   align-items: center;
