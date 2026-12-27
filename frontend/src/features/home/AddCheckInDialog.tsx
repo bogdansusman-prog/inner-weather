@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { saveCheckIn, weatherOf, type CheckIn } from '../../api/checkins';
 import { ApiError } from '../../api/client';
+import { closeOnBackdrop, keepScrollInside, useDialog } from '../../design/useDialog';
 import { useLanguage } from '../../i18n/LanguageContext';
 import MoodMap, { type MoodPoint } from '../checkin/MoodMap';
 import { WEATHER_TEXT } from '../checkin/weatherText';
@@ -16,23 +17,10 @@ type Props = {
 // Folosim <dialog>: browserul tine singur focusul inauntru si o inchide la Escape.
 export default function AddCheckInDialog({ open, onClose, onSaved }: Props) {
   const { t } = useLanguage();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const { dialogRef, titleRef } = useDialog(open);
   const [point, setPoint] = useState<MoodPoint | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  // deschidem / inchidem fereastra adevarata cand se schimba `open`
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-      // focusul pleaca de pe titlu, nu de pe harta, ca sa nu apara conturul la deschidere
-      titleRef.current?.focus();
-    }
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
 
   // la fiecare deschidere pornim de la zero
   function handleClose() {
@@ -68,14 +56,8 @@ export default function AddCheckInDialog({ open, onClose, onSaved }: Props) {
       className="add-dialog"
       aria-labelledby="add-dialog-title"
       onClose={handleClose}
-      // click pe fundalul intunecat (in afara cardului) inchide fereastra
-      onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose();
-      }}
-      // cat e deschisa, rotita si degetul nu schimba pagina din spate
-      onWheel={(e) => e.stopPropagation()}
-      onTouchStart={(e) => e.stopPropagation()}
-      onTouchEnd={(e) => e.stopPropagation()}
+      onClick={closeOnBackdrop(handleClose)}
+      {...keepScrollInside}
     >
       <div className="add-dialog__card">
         <h2 className="add-dialog__title" id="add-dialog-title" ref={titleRef} tabIndex={-1}>

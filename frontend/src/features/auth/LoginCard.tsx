@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { login } from '../../api/auth';
 import { ApiError } from '../../api/client';
 import { useLanguage } from '../../i18n/LanguageContext';
+import type { TextKey } from '../../i18n/en';
 import './login-card.css';
 
 type Props = {
@@ -13,7 +14,7 @@ export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
   const { t } = useLanguage();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<TextKey | null>(null); // cheia, nu textul: se traduce si daca schimbi limba
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [resetInfo, setResetInfo] = useState(false);
@@ -28,11 +29,11 @@ export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
       onLoggedIn();
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
-        setError(t('auth.wrongLogin'));
+        setError('auth.wrongLogin');
       } else if (err instanceof ApiError && (err.status === 0 || err.status >= 500)) {
-        setError(t('auth.offline'));
+        setError('auth.offline');
       } else {
-        setError(t('auth.genericError'));
+        setError('auth.genericError');
       }
     } finally {
       setLoading(false);
@@ -94,7 +95,7 @@ export default function LoginCard({ onCreateAccount, onLoggedIn }: Props) {
         </p>
       )}
 
-      {error && <p className="login-card__error" role="alert">{error}</p>}
+      {error && <p className="login-card__error" role="alert">{t(error)}</p>}
 
       <button type="submit" className="login-card__submit" disabled={loading}>
         {loading ? t('auth.loggingIn') : t('auth.login')}

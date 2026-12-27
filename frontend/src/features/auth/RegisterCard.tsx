@@ -37,7 +37,7 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [therapistCode, setTherapistCode] = useState('');
   const [licenseNumber, setLicenseNumber] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<TextKey | null>(null); // cheia, nu textul: se traduce si daca schimbi limba
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -46,7 +46,7 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
 
     // verificam in browser, inainte sa trimitem ceva la server
     if (password !== confirmPassword) {
-      setError(t('auth.passwordsDiffer'));
+      setError('auth.passwordsDiffer');
       return;
     }
 
@@ -67,13 +67,13 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
       else onRegistered();
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        setError(t('auth.emailTaken'));
+        setError('auth.emailTaken');
       } else if (err instanceof ApiError && err.status === 400) {
-        setError(role === 'client' ? t('auth.badCode') : t('auth.checkDetails'));
+        setError(role === 'client' ? 'auth.badCode' : 'auth.checkDetails');
       } else if (err instanceof ApiError && (err.status === 0 || err.status >= 500)) {
-        setError(t('auth.offline'));
+        setError('auth.offline');
       } else {
-        setError(t('auth.genericError'));
+        setError('auth.genericError');
       }
     } finally {
       setLoading(false);
@@ -212,7 +212,7 @@ export default function RegisterCard({ onBack, onRegistered }: Props) {
         </label>
       )}
 
-      {error && <p className="login-card__error" role="alert">{error}</p>}
+      {error && <p className="login-card__error" role="alert">{t(error)}</p>}
 
       <button type="submit" className="login-card__submit" disabled={loading}>
         {loading ? t('auth.creating') : t('auth.create')}

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { submitQuestionnaire, type QuestionnaireResult, type QuestionnaireType } from '../../api/questionnaires';
+import { keepScrollInside, useDialog } from '../../design/useDialog';
 import { useLanguage } from '../../i18n/LanguageContext';
 import TalkDialog from '../talk/TalkDialog';
 import { ANSWERS, MAX_SCORE, QUESTIONS, needsSupportNow, severityOf } from './questions';
@@ -17,26 +18,17 @@ type Props = {
 // Un chestionar (PHQ-9 sau GAD-7): o intrebare pe ecran, apoi rezultatul, spus bland.
 export default function QuestionnaireDialog({ type, onClose, onDone }: Props) {
   const { t, lang } = useLanguage();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const { dialogRef, titleRef } = useDialog(type !== null);
   const [step, setStep] = useState<Step>('intro');
   const [answers, setAnswers] = useState<number[]>([]);
   const [result, setResult] = useState<QuestionnaireResult | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const [talkOpen, setTalkOpen] = useState(false);
 
-  // deschidem / inchidem fereastra adevarata
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (type && !dialog.open) dialog.showModal();
-    if (!type && dialog.open) dialog.close();
-  }, [type]);
-
   // la fiecare pas nou, focusul merge pe titlu (cititoarele de ecran il anunta)
   useEffect(() => {
     if (type) titleRef.current?.focus();
-  }, [type, step]);
+  }, [type, step, titleRef]);
 
   if (!type) return <dialog ref={dialogRef} className="quiz" />;
   const questions = QUESTIONS[type];
@@ -92,9 +84,7 @@ export default function QuestionnaireDialog({ type, onClose, onDone }: Props) {
       className="quiz"
       aria-labelledby="quiz-title"
       onClose={handleClose}
-      onWheel={(e) => e.stopPropagation()}
-      onTouchStart={(e) => e.stopPropagation()}
-      onTouchEnd={(e) => e.stopPropagation()}
+      {...keepScrollInside}
     >
       <div className="quiz__card" key={String(step)}>
         {step === 'intro' && (

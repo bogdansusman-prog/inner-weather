@@ -70,9 +70,9 @@ export default function Grounding({ onBack, onNotHelping }: Props) {
 
   return (
     <div className="ground" key={index}>
-      <p className="ground__progress">{t('ground.step').replace('{n}', String(index + 1))}</p>
+      <p className="ground__progress">{t('ground.step').replace('{n}', String(index + 1)).replace('{total}', String(STEPS.length))}</p>
       <span className="ground__number" aria-hidden="true">{step.count}</span>
-      <h2 className="ground__title" ref={titleRef} tabIndex={-1}>{t(step.title)}</h2>
+      <h2 className="ground__title" ref={titleRef} tabIndex={-1}>{t(step.title).replace('{n}', String(step.count))}</h2>
       <p className="ground__hint">{t(step.hint)}</p>
 
       {/* cate o bulina pentru fiecare lucru gasit */}
@@ -81,7 +81,7 @@ export default function Grounding({ onBack, onNotHelping }: Props) {
           <span key={i} className={i < found ? 'ground__dot ground__dot--on' : 'ground__dot'} />
         ))}
       </div>
-      <p className="ground__sr" aria-live="polite">
+      <p className="sr-only" aria-live="polite">
         {t('ground.found').replace('{n}', String(found)).replace('{total}', String(step.count))}
       </p>
 

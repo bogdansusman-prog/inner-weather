@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { en, type TextKey } from './en';
 import { ro } from './ro';
 import { LanguageContext, type Lang } from './LanguageContext';
@@ -17,6 +17,11 @@ function savedLang(): Lang {
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(savedLang);
+
+  // <html lang>: cititoarele de ecran aleg pronuntia dupa el
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   function setLang(next: Lang) {
     setLangState(next);

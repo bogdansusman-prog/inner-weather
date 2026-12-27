@@ -63,16 +63,30 @@ public class TherapistClientLinkService {
         return TherapistClientLinkResponse.from(links.save(link));
     }
 
-    // terapeutul vede cererile primite, cu numele si emailul clientului (ca sa stie cine i-a scris)
+    // legaturile terapeutului, fara datele clientilor (folosite si la exportul GDPR al terapeutului)
     @Transactional(readOnly = true)
     public List<TherapistClientLinkResponse> getLinksForTherapist(UUID therapistId) {
+        return links.findByTherapistId(therapistId)
+                .stream()
+                .map(TherapistClientLinkResponse::from)
+                .toList();
+    }
+
+    // terapeutul vede cererile primite. Numele si emailul apar doar cat cererea e in asteptare:
+    // dupa refuz sau dezlegare, terapeutul nu mai are voie sa vada datele clientului
+    @Transactional(readOnly = true)
+    public List<TherapistClientLinkResponse> getRequestsForTherapist(UUID therapistId) {
         List<TherapistClientLink> found = links.findByTherapistId(therapistId);
-        Map<UUID, User> clients = users.findAllById(found.stream().map(TherapistClientLink::getClientId).distinct().toList())
+        List<UUID> pendingClientIds = found.stream()
+                .filter(link -> link.getStatus() == LinkStatus.PENDING)
+                .map(TherapistClientLink::getClientId)
+                .toList();
+        Map<UUID, User> pendingClients = users.findAllById(pendingClientIds)
                 .stream()
                 .collect(Collectors.toMap(User::getId, Function.identity()));
         return found.stream()
                 .map(link -> {
-                    User client = clients.get(link.getClientId());
+                    User client = pendingClients.get(link.getClientId());
                     return client == null
                             ? TherapistClientLinkResponse.from(link)
                             : TherapistClientLinkResponse.from(link, client.getDisplayName(), client.getEmail());

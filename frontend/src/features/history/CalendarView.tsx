@@ -59,10 +59,10 @@ export default function CalendarView({ period, start, end, list, locale, onPickD
                 data-weather={weather ?? 'NONE'}
                 data-today={key === todayKey}
                 disabled={future}
-                aria-label={future ? undefined : label}
                 onClick={() => onPickDay(date)}
               >
                 <span className="history-cal__num" aria-hidden="true">{date.getDate()}</span>
+                {!future && <span className="sr-only">{label}</span>}
                 {period === 'week' && dayList.length > 0 && (
                   <span className="history-cal__count" aria-hidden="true">{dayList.length}</span>
                 )}

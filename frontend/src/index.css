@@ -1,2 +1,12 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font); color: var(--ink); }
+
+/* text doar pentru cititoarele de ecran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -164,7 +164,7 @@ export default function Intro({ onLoggedIn }: Props) {
           {inWorld && (
             <div className="intro__brand">
               <h1>Inner Weather</h1>
-              <p>{t('intro.tagline')}</p>
+              <p>{t('app.tagline')}</p>
             </div>
           )}
 

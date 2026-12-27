@@ -76,6 +76,7 @@
   padding: 0;
   list-style: none;
 }
+.home-page__placeholder { visibility: hidden; }
 .home-page__time {
   display: inline-flex;
   align-items: center;
@@ -166,16 +167,6 @@
 .home-page__trend {
   margin: 14px 0 0;
   font-size: 14px;
-}
-
-/* text doar pentru cititoarele de ecran */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

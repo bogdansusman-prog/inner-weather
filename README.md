@@ -45,7 +45,8 @@ Starea de spirit e descrisă ca o vreme, pe două axe: **energie** (sus / jos) �
 - **Jurnal**: intrări private, **criptate pe server** (AES-GCM). Terapeutul nu le vede niciodată.
 - **Chestionare PHQ-9 și GAD-7**: textele oficiale, în engleză și română, cu scor și severitate. Dacă cineva răspunde altceva decât „Deloc” la întrebarea 9 din PHQ-9, primul lucru pe care îl vede e un mesaj de sprijin.
 - **I need to talk**: un mesaj gata scris către cineva drag (WhatsApp, SMS, email), liniile de sprijin și, dacă ai terapeut, **„Let my therapist know”**.
-- **Games / Calm corner**: respirație ghidată (calmare rapidă și exerciții zilnice) și „Clear the fog”, cu dragonul Zmeuț ascuns în nori.
+- **Games / Calm corner**: respirație ghidată (calmare rapidă și exerciții zilnice), exercițiul **5-4-3-2-1** (cele cinci simțuri, pe rând) și „Clear the fog”, cu dragonul Zmeuț ascuns în nori.
+- **About us**: ce este aplicația, cine a făcut-o și liniile de sprijin.
 - **Settings**: limba (EN / RO), tema (Light / Midnight purple), avatarul, numele, notificările push, reamintirea zilnică de la 20:00, descărcarea datelor (PDF și JSON) și ștergerea contului.
 
 ### Pentru terapeut
@@ -184,6 +185,7 @@ inner-weather/
 │       ├── theme/ design/ sky/
 ├── docs/
 │   ├── diagrams/             diagramele draw.io + png/
+│   ├── lighthouse/           rapoartele Lighthouse
 │   └── screenshots/
 ├── docker-compose.yml
 └── PORNIRE.md

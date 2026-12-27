@@ -133,4 +133,54 @@ class LinkLifecycleTests extends IntegrationTest {
                 .andExpect(jsonPath("$[0].clientName").isNotEmpty())
                 .andExpect(jsonPath("$[0].clientEmail").isNotEmpty());
     }
+
+    @Test
+    void clientIdentityIsHiddenAfterTheLinkEnds() throws Exception {
+        String[] therapist = approvedTherapist();
+        String clientToken = client(therapist[1]);
+
+        mvc.perform(delete("/api/links/my").header(HttpHeaders.AUTHORIZATION, bearer(clientToken)))
+                .andExpect(status().isNoContent());
+
+        mvc.perform(get("/api/links/requests").header(HttpHeaders.AUTHORIZATION, bearer(therapist[0])))
+                .andExpect(jsonPath("$[0].status").value("ENDED"))
+                .andExpect(jsonPath("$[0].clientName").isEmpty())
+                .andExpect(jsonPath("$[0].clientEmail").isEmpty());
+    }
+
+    @Test
+    void clientIdentityIsHiddenAfterRejection() throws Exception {
+        String[] therapist = approvedTherapist();
+        String clientToken = client(approvedTherapist()[1]);
+
+        String body = mvc.perform(post("/api/links").param("inviteCode", therapist[1])
+                        .header(HttpHeaders.AUTHORIZATION, bearer(clientToken)))
+                .andReturn().getResponse().getContentAsString();
+        String linkId = JsonPath.read(body, "$.id");
+        mvc.perform(patch("/api/links/" + linkId + "/status").param("status", "REJECTED")
+                        .header(HttpHeaders.AUTHORIZATION, bearer(therapist[0])))
+                .andExpect(status().isOk());
+
+        mvc.perform(get("/api/links/requests").header(HttpHeaders.AUTHORIZATION, bearer(therapist[0])))
+                .andExpect(jsonPath("$[0].status").value("REJECTED"))
+                .andExpect(jsonPath("$[0].clientName").isEmpty())
+                .andExpect(jsonPath("$[0].clientEmail").isEmpty());
+    }
+
+    // exportul GDPR al terapeutului contine datele lui, nu numele si emailurile clientilor
+    @Test
+    void therapistExportHasNoClientIdentity() throws Exception {
+        String[] therapist = approvedTherapist();
+        String clientToken = client(approvedTherapist()[1]);
+
+        mvc.perform(post("/api/links").param("inviteCode", therapist[1])
+                        .header(HttpHeaders.AUTHORIZATION, bearer(clientToken)))
+                .andExpect(status().isCreated());
+
+        mvc.perform(get("/api/me/export").header(HttpHeaders.AUTHORIZATION, bearer(therapist[0])))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.therapistLinks[0].status").value("PENDING"))
+                .andExpect(jsonPath("$.therapistLinks[0].clientName").isEmpty())
+                .andExpect(jsonPath("$.therapistLinks[0].clientEmail").isEmpty());
+    }
 }
