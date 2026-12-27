@@ -75,4 +75,14 @@ class ProfileTests extends IntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors.displayName").exists());
     }
+
+    @Test
+    void emptyAvatarGoesBackToTheInitial() throws Exception {
+        String token = registerUser(uniqueEmail());
+        update(token, "{\"avatar\": \"star:gold\"}").andExpect(status().isOk());
+
+        update(token, "{\"avatar\": \"\"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.avatar").doesNotExist());
+    }
 }

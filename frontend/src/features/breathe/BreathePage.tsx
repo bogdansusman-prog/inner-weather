@@ -3,6 +3,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import FogGame from '../fog/FogGame';
 import TalkDialog from '../talk/TalkDialog';
 import BreathSession from './BreathSession';
+import Grounding from './Grounding';
 import { PATTERNS, type PatternId } from './patterns';
 import './breathe.css';
 
@@ -11,7 +12,8 @@ type View =
   | { kind: 'menu' }
   | { kind: 'session'; id: PatternId }
   | { kind: 'done'; id: PatternId }
-  | { kind: 'fog'; round: number }; // round: creste la fiecare "inca o data", ca jocul sa porneasca de la zero
+  | { kind: 'fog'; round: number } // round: creste la fiecare "inca o data", ca jocul sa porneasca de la zero
+  | { kind: 'ground' };
 
 // "Coltul linistit": respiratia si ceata. Nu sunt jocuri de castigat: fara scor, fara serii, fara "ai pierdut".
 export default function BreathePage() {
@@ -43,6 +45,10 @@ export default function BreathePage() {
             <button type="button" className="breathe__mode" onClick={() => setView({ kind: 'fog', round: 0 })}>
               <span className="breathe__mode-title">{t('fog.title')}</span>
               <span className="breathe__mode-hint">{t('fog.cardHint')}</span>
+            </button>
+            <button type="button" className="breathe__mode" onClick={() => setView({ kind: 'ground' })}>
+              <span className="breathe__mode-title">{t('ground.cardTitle')}</span>
+              <span className="breathe__mode-hint">{t('ground.cardHint')}</span>
             </button>
           </div>
 
@@ -82,6 +88,16 @@ export default function BreathePage() {
           key={view.round}
           onBack={() => setView({ kind: 'menu' })}
           onRestart={() => setView({ kind: 'fog', round: view.round + 1 })}
+        />
+      )}
+
+      {view.kind === 'ground' && (
+        <Grounding
+          onBack={() => setView({ kind: 'menu' })}
+          onNotHelping={() => {
+            setView({ kind: 'menu' });
+            setTalkOpen(true);
+          }}
         />
       )}
 
