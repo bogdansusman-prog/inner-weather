@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { Profile, ProfilePatch } from '../../api/auth';
 import { downloadAllData, downloadReport } from '../../api/export';
+import { closeOnBackdrop, keepScrollInside, useDialog } from '../../design/useDialog';
 import { useLanguage, type Lang } from '../../i18n/LanguageContext';
 import type { TextKey } from '../../i18n/en';
 import type { Avatar } from '../profile/avatars';
@@ -40,8 +41,7 @@ type Props = {
 export default function SettingsDialog({ open, onClose, profile, avatar, onAvatarChange, onUpdate, onAccountDeleted }: Props) {
   const { t, lang, setLang } = useLanguage();
   const { theme, setTheme } = useTheme();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const { dialogRef, titleRef } = useDialog(open);
   // ce se descarca acum si ce a esuat ultima data
   const [busy, setBusy] = useState<Download | null>(null);
   const [failed, setFailed] = useState<Download | null>(null);
@@ -57,31 +57,14 @@ export default function SettingsDialog({ open, onClose, profile, avatar, onAvata
     setBusy(null);
   }
 
-  // deschidem / inchidem fereastra adevarata cand se schimba `open`
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-      titleRef.current?.focus();
-    }
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
-
   return (
     <dialog
       ref={dialogRef}
       className="settings"
       aria-labelledby="settings-title"
       onClose={onClose}
-      // click pe fundal (in afara cardului) inchide fereastra
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      // cat e deschisa, rotita si degetul nu schimba pagina din spate
-      onWheel={(e) => e.stopPropagation()}
-      onTouchStart={(e) => e.stopPropagation()}
-      onTouchEnd={(e) => e.stopPropagation()}
+      onClick={closeOnBackdrop(onClose)}
+      {...keepScrollInside}
     >
       <div className="settings__card">
         <h2 className="settings__title" id="settings-title" ref={titleRef} tabIndex={-1}>

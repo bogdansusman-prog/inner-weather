@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { closeOnBackdrop, keepScrollInside, useDialog } from '../../design/useDialog';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { HELPLINES } from '../talk/helplines';
 import '../talk/talk.css';
@@ -12,18 +12,7 @@ type Props = {
 // "About us": ce este aplicatia, cine a facut-o si ce NU este (nu pune diagnostice)
 export default function AboutDialog({ open, onClose }: Props) {
   const { t } = useLanguage();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-      titleRef.current?.focus();
-    }
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+  const { dialogRef, titleRef } = useDialog(open);
 
   return (
     <dialog
@@ -31,12 +20,8 @@ export default function AboutDialog({ open, onClose }: Props) {
       className="talk about"
       aria-labelledby="about-title"
       onClose={onClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-      onWheel={(e) => e.stopPropagation()}
-      onTouchStart={(e) => e.stopPropagation()}
-      onTouchEnd={(e) => e.stopPropagation()}
+      onClick={closeOnBackdrop(onClose)}
+      {...keepScrollInside}
     >
       <div className="talk__card">
         <span className="talk__glow" aria-hidden="true" />
@@ -44,7 +29,7 @@ export default function AboutDialog({ open, onClose }: Props) {
         <h2 className="talk__title" id="about-title" ref={titleRef} tabIndex={-1}>
           Inner Weather
         </h2>
-        <p className="talk__hint">{t('about.tagline')}</p>
+        <p className="talk__hint">{t('app.tagline')}</p>
         <p className="about__text">{t('about.what')}</p>
 
         <section className="about__section" aria-labelledby="about-team">

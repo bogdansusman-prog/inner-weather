@@ -47,7 +47,7 @@ public class TherapistClientLinkController {
 
     @GetMapping("/requests")
     public List<TherapistClientLinkResponse> requests(@AuthenticationPrincipal Jwt jwt) {
-        return service.getLinksForTherapist(UUID.fromString(jwt.getSubject()));
+        return service.getRequestsForTherapist(UUID.fromString(jwt.getSubject()));
     }
 
     @PatchMapping("/{id}/status")

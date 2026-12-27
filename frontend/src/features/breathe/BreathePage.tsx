@@ -15,11 +15,17 @@ type View =
   | { kind: 'fog'; round: number } // round: creste la fiecare "inca o data", ca jocul sa porneasca de la zero
   | { kind: 'ground' };
 
-// "Coltul linistit": respiratia si ceata. Nu sunt jocuri de castigat: fara scor, fara serii, fara "ai pierdut".
+// "Coltul linistit": respiratia, ceata si exercitiul 5-4-3-2-1. Nu sunt jocuri de castigat: fara scor, fara serii, fara "ai pierdut".
 export default function BreathePage() {
   const { t } = useLanguage();
   const [view, setView] = useState<View>({ kind: 'menu' });
   const [talkOpen, setTalkOpen] = useState(false);
+
+  // exercitiul nu ajuta: inapoi la meniu, cu fereastra "I need to talk" deschisa
+  function handleNotHelping() {
+    setView({ kind: 'menu' });
+    setTalkOpen(true);
+  }
 
   return (
     <div className="breathe">
@@ -61,10 +67,7 @@ export default function BreathePage() {
           pattern={PATTERNS[view.id]}
           onDone={() => setView({ kind: 'done', id: view.id })}
           onStop={() => setView({ kind: 'menu' })}
-          onNotHelping={() => {
-            setView({ kind: 'menu' });
-            setTalkOpen(true);
-          }}
+          onNotHelping={handleNotHelping}
         />
       )}
 
@@ -94,10 +97,7 @@ export default function BreathePage() {
       {view.kind === 'ground' && (
         <Grounding
           onBack={() => setView({ kind: 'menu' })}
-          onNotHelping={() => {
-            setView({ kind: 'menu' });
-            setTalkOpen(true);
-          }}
+          onNotHelping={handleNotHelping}
         />
       )}
 

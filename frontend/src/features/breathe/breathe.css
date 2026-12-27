@@ -240,14 +240,6 @@
   box-shadow: 0 0 14px rgba(255, 236, 170, 0.8);
   transform: scale(1.1);
 }
-.ground__sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .ground .breath__button:disabled { opacity: 0.5; cursor: default; }
 
 @keyframes ground-in {

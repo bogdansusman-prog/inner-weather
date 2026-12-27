@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getMyLinks, requestTalk } from '../../api/talk';
+import { closeOnBackdrop, keepScrollInside, useDialog } from '../../design/useDialog';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { HELPLINE_DIRECTORY, HELPLINES } from './helplines';
 import { shareLink, type Channel } from './share';
@@ -29,22 +30,13 @@ type Props = {
 // cineva de incredere sau liniile de sprijin. Nimic nu se trimite fara ca omul sa aleaga.
 export default function TalkDialog({ open, onClose }: Props) {
   const { t } = useLanguage();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const { dialogRef, titleRef } = useDialog(open);
   const [step, setStep] = useState<Step>('ask');
   const [message, setMessage] = useState(() => t('talk.message'));
   const [copied, setCopied] = useState(false);
   // are un terapeut activ? atunci aratam si "Anunta-mi terapeutul"
   const [hasTherapist, setHasTherapist] = useState(false);
   const [told, setTold] = useState<Told>('sending');
-
-  // deschidem / inchidem fereastra adevarata cand se schimba `open`
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
 
   // cand se deschide fereastra, aflam daca omul are un terapeut activ
   useEffect(() => {
@@ -65,7 +57,7 @@ export default function TalkDialog({ open, onClose }: Props) {
   // la fiecare pas nou, focusul merge pe titlu (cititoarele de ecran il anunta)
   useEffect(() => {
     if (open) titleRef.current?.focus();
-  }, [open, step]);
+  }, [open, step, titleRef]);
 
   // la inchidere pornim data viitoare de la zero
   function handleClose() {
@@ -104,12 +96,8 @@ export default function TalkDialog({ open, onClose }: Props) {
       className="talk"
       aria-labelledby="talk-title"
       onClose={handleClose}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose();
-      }}
-      onWheel={(e) => e.stopPropagation()}
-      onTouchStart={(e) => e.stopPropagation()}
-      onTouchEnd={(e) => e.stopPropagation()}
+      onClick={closeOnBackdrop(handleClose)}
+      {...keepScrollInside}
     >
       {/* key: fiecare pas intra cu animatia lui */}
       <div className="talk__card" key={step}>

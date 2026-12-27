@@ -10,7 +10,7 @@ public record TherapistClientLinkResponse(
         LinkStatus status,
         Instant createdAt,
         Instant updatedAt,
-        String clientName,   // doar in lista terapeutului (cine i-a trimis cererea); altfel null
+        String clientName,   // doar la cererile PENDING din lista terapeutului; altfel null
         String clientEmail) {
 
     public static TherapistClientLinkResponse from(TherapistClientLink link) {

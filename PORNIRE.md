@@ -119,7 +119,7 @@ Toate, in afara de `/api/auth/**` si `/api/health`, cer header-ul `Authorization
 | POST | /api/auth/refresh | oricine | token nou pe baza refresh token-ului |
 | POST | /api/auth/logout | oricine | invalideaza refresh token-ul |
 | GET | /api/me | logat | contul curent (inclusiv avatar si dailyReminder) |
-| PATCH | /api/me | logat | schimba displayName (1-100), avatar (`icon:culoare`) si dailyReminder; campurile lipsa raman la fel |
+| PATCH | /api/me | logat | schimba displayName (1-100), avatar (`icon:culoare`; textul gol `""` il sterge) si dailyReminder; campurile lipsa raman la fel |
 | GET | /api/me/export | logat | GDPR: toate datele contului, ca fisier JSON |
 | DELETE | /api/me | logat | GDPR: sterge contul si toate datele (cere parola) |
 | POST / GET | /api/check-ins | logat | check-in nou / lista (implicit ultimele 30 de zile) |

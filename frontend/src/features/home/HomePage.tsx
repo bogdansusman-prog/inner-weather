@@ -154,6 +154,10 @@ export default function HomePage({ name, onAdded }: Props) {
           ))}
         </ol>
         {trend && <p className="home-page__trend">{trend}</p>}
+        {/* loc rezervat si pentru comparatia cu saptamana trecuta, cat se incarca */}
+        {!checkIns && !loadError && (
+          <p className="home-page__trend home-page__placeholder" aria-hidden="true">&nbsp;</p>
+        )}
       </section>
           <QuestionnaireCard />
       <AddCheckInDialog open={dialogOpen} onClose={() => setDialogOpen(false)} onSaved={handleSaved} />
