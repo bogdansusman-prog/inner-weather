@@ -1,8 +1,29 @@
+/* Pana se descarca Poppins, textul e scris cu Arial reglat la dimensiunile lui Poppins.
+   Asa pagina nu se mai muta cand apare fontul adevarat (Lighthouse: Cumulative Layout Shift). */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 112.16%;
+  ascent-override: 93.62%;
+  descent-override: 31.21%;
+  line-gap-override: 8.92%;
+}
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 900;
+  size-adjust: 112.16%;
+  ascent-override: 93.62%;
+  descent-override: 31.21%;
+  line-gap-override: 8.92%;
+}
+
 :root {
   color-scheme: dark; /* pagina e deja intunecata, browserul nu trebuie sa o mai intunece */
 
   /* Font */
-  --font: 'Poppins', system-ui, sans-serif;
+  --font: 'Poppins', 'Poppins Fallback', system-ui, sans-serif;
 
   /* Text */
   --ink: #25213f;        /* text inchis, pe fundal deschis */

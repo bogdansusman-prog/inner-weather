@@ -232,7 +232,7 @@
   transition: transform var(--dur-fast) var(--ease-soft), box-shadow var(--dur-fast) ease;
 }
 .history-cal[data-period='week'] .history-cal__day { width: 48px; height: 48px; font-size: 16px; }
-.history-cal__day[data-weather='STORMY'] { color: #fff; }
+.history-cal__day[data-weather='STORMY'] { background: #7163bd; color: #fff; } /* putin mai inchis decat #7a6cc4: contrast 5:1 cu albul */
 .history-cal__day[data-weather='NONE'] { box-shadow: inset 0 0 0 1.5px rgba(37, 33, 63, 0.14); }
 @media (hover: hover) { .history-cal__day:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 33, 63, 0.16); } }
 .history-cal__day:active:not(:disabled) { transform: scale(0.94); }
